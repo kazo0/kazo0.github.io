@@ -13,8 +13,6 @@ Most of that talk is war stories. Workflow graphs, a router we designed and neve
 
 Yes, I'm that speaker who spends the first few minutes defining terms. Sorry. It pays off, I promise. And since none of it is specific to our product, it felt like it deserved a post of its own. If you're building anything agentic on .NET, these three are going to shape your design whether you plan for them or not.
 
-<!-- TODO: hero image for the post (hero.png). The prelude slide with the request chain (system prompt + tool schemas + messages) would work well. -->
-
 ## Primitive 1: `IChatClient` Is the `HttpClient` of LLMs
 
 The first one is an analogy .NET folks already own. [Microsoft.Extensions.AI][meai-docs] (I'll call it MEAI) gives you `IChatClient`, one interface for talking to any model family. Whatever SDK you use, you bridge it in once and the rest of your code only ever sees `IChatClient`:
@@ -60,7 +58,10 @@ ChatOptions options = new() { Tools = [AIFunctionFactory.Create(WriteFile)] };
 
 Not much to it! The loop itself comes from that `UseFunctionInvocation()` call earlier, which adds a `FunctionInvokingChatClient` to the pipeline. The model asks for a tool call, the client invokes your method, the result goes back to the model, and it repeats until the model answers with plain text.
 
-<!-- TODO: diagram of the tool loop (tool-loop.png): prompt → model → tool calls → your code runs the tool → results → back to the model, repeating until a final text answer. The slide version from the talk would be perfect. -->
+<figure>
+    <a href="/assets/images/three-primitives/tool-loop.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/tool-loop.png" alt="The tool loop inside FunctionInvokingChatClient: a user prompt goes to the model, the model asks for a tool call, your C# method runs, the result is appended to the history and the whole history goes back to the model, repeating until the model answers with final text. Beside it, one example turn for build me a page takes six round trips: ReadFile, WriteFile, Build with errors, WriteFile with the fix, Build succeeded, then the final text."/></a>
+    <figcaption><em>One turn, many round trips. Every lap around the loop is a full request.</em></figcaption>
+</figure>
 
 So "build me a page" is never one request. The model asks to read a file, then write one, then build, then read the build errors, then fix them, and around we go. One turn can easily be dozens of round trips.
 
@@ -95,7 +96,10 @@ The prefix has three parts:
 2. **Tools:** every tool you register is serialized to a JSON schema and travels with every single request. This one is easy to forget about.
 3. **Messages:** the conversation so far.
 
-<!-- TODO: diagram of the cached prefix (cached-prefix.png): system prompt + tool schemas + messages = the request, with the stable cached part highlighted and a single changed byte invalidating everything after it. -->
+<figure>
+    <a href="/assets/images/three-primitives/cached-prefix.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/cached-prefix.png" alt="Three consecutive requests drawn as bars of system prompt, tool schemas and messages. On round trips 2 and 3, everything the previous request already sent is a byte-identical prefix and comes from the cache, and only the new tool call and result are processed fresh. Below them, the same third request with one byte changed at the top of the system prompt re-pays everything after that byte."/></a>
+    <figcaption><em>Append to the end and the prefix stays cached. Change one byte at the top and you pay for all of it again.</em></figcaption>
+</figure>
 
 Providers differ in the details. [Anthropic][anthropic-caching] caches tools, then system, then messages, and a change at one level invalidates that level and everything after it. [OpenAI][openai-caching] needs the entire rendered prefix to match, and even calls out the ordering of your tools as part of it. Either way, a stable prefix is nearly free, and one shifted byte re-pays everything after it.
 
