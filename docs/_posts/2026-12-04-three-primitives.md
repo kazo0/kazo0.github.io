@@ -37,6 +37,11 @@ IChatClient client = new OpenAIClient(key)
 
 The order of those `Use` calls is the order of the pipeline, first one outermost. Each position in that chain is a decision with a reason behind it, and moving one changes what the others see.
 
+<figure>
+    <a href="/assets/images/three-primitives/chat-client.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/chat-client.png" alt="Two pipelines side by side. On the HTTP side: HttpClient, a logging DelegatingHandler, a retry DelegatingHandler, your own DelegatingHandler, HttpClientHandler, then any HTTP server. On the Microsoft.Extensions.AI side, step for step: IChatClient, UseOpenTelemetry, UseFunctionInvocation, your own DelegatingChatClient, the AsIChatClient bridge to the provider SDK, then any model."/></a>
+    <figcaption><em>Same shape, new payload. If you've written a <code>DelegatingHandler</code>, you already know how to write chat middleware.</em></figcaption>
+</figure>
+
 Everything we built hangs off a seam like this one: a place the framework deliberately leaves open for your code, either an interface to implement or a client to wrap. We never touched the framework's source. Remember that one, because it comes back later in the talk when the framework shipped a better version of something we had built ourselves, and we got to delete ours.
 
 ## Primitive 2: An Agent Turn Is a Tool Loop
