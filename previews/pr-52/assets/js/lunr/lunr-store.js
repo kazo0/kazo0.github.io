@@ -188,6 +188,6 @@ var store = [{
         "title": "Three Primitives for Building Agents in .NET",
         "excerpt":"I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET....","categories": ["ai"],
         "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching"],
-        "url": "/previews/pr-52/ai/2026/12/04/three-primitives.html",
+        "url": "/previews/pr-52/ai/2026/12/05/three-primitives.html",
         "teaser": "/previews/pr-52/assets/images/three-primitives/hero.png"
       }]
