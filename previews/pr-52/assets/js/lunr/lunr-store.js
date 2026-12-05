@@ -186,8 +186,8 @@ var store = [{
         "teaser": "/previews/pr-52/assets/images/uno-toolkit-hero.png"
       },{
         "title": "Three Primitives for Building Agents in .NET",
-        "excerpt":"Back in September I gave a talk at the Global AI Conference in Toronto called “Enforced by Hope: The Hard Parts of Building a Codegen Agent.” It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET, running in your...","categories": ["uno-general"],
-        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","uno-platform","uno","unoplatform"],
-        "url": "/previews/pr-52/uno-general/2026/12/04/three-primitives.html",
+        "excerpt":"I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET....","categories": ["ai"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching"],
+        "url": "/previews/pr-52/ai/2026/12/04/three-primitives.html",
         "teaser": "/previews/pr-52/assets/images/three-primitives/hero.png"
       }]
