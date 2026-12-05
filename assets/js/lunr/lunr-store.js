@@ -184,4 +184,10 @@ var store = [{
         "tags": ["uno-toolkit","toolkit","skeletonview","skeletonpresenter","skeleton","loading","shimmer","uno-platform","uno","unoplatform"],
         "url": "/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html",
         "teaser": "/assets/images/uno-toolkit-hero.png"
+      },{
+        "title": "Three Primitives for Building Agents in .NET",
+        "excerpt":"I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET....","categories": ["ai"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching"],
+        "url": "/ai/2026/12/05/three-primitives.html",
+        "teaser": "/assets/images/three-primitives/hero.png"
       }]
