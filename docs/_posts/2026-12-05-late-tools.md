@@ -11,8 +11,6 @@ In my [three primitives post]({% post_url 2026-12-05-three-primitives %}), there
 
 I figured that one deserved its own story. This is the first of the war stories from the talk, and it's a good one, because we made the mistake, wrote it down as a law of nature, and moved on.
 
-<!-- TODO: hero image for the post (hero.png). The deck's "The tools that arrive late" incident-record slide would work, or a tool list growing mid-conversation with the cached prefix breaking at that point. -->
-
 ## A Quick Correction First
 
 In the last post I listed the cached prefix as system, tools, and messages. Those are the right three parts, but the order they go up in the request matters a lot for this story, and for our provider the tool list goes first:
@@ -49,7 +47,10 @@ And the run never called a single one of the new tools. Zero out of ten.
 
 So we re-paid the entire prompt to hand the model ten tools it never touched. AWESOME.
 
-<!-- TODO: diagram of request 7 (late-tools-trace.png): requests 1 to 6 with the tools + system + messages prefix cached, then request 7 where the tool block grows at its end and everything after it (system prompt, whole conversation) turns uncached. -->
+<figure>
+    <a href="/assets/images/late-tools/late-tools-trace.png" class="image-popup"><img class="align-center" src="/assets/images/late-tools/late-tools-trace.png" alt="Requests drawn as bars of tool schemas, system prompt and messages, in that order. Request 1 is processed fresh. On requests 2 to 6, everything the previous request sent comes from the cache and only the new part is processed fresh. On request 7 the app's tools are appended at the end of the tool block, and the whole request is re-paid: the tool schemas, the new app tools, the system prompt and every message, with nothing read from the cache. Below it: 0 of 10 app tools called for the rest of the run."/></a>
+    <figcaption><em>Sorting the app's tools to the end of the list didn't help. The end of the tool block is still the start of the prompt.</em></figcaption>
+</figure>
 
 Why didn't sorting them to the end save us? Go back to the correction. The tool block comes first in the request, so the end of the tool block is still the START of the prompt. At best, sorting could protect the built-in schemas in front of the new tools. The system prompt and the entire conversation sat behind them, and all of it got re-paid.
 
@@ -86,7 +87,10 @@ Not much to it! The catalogue behind those two can change as often as it likes. 
 
 The nice part is where the list of app tools ends up. It comes back as a tool result, and tool results land at the end of the conversation. That's the one place in the request where new bytes are cheap, because nothing comes after them. The prefix doesn't move at all.
 
-<!-- TODO: diagram of the pair (list-call-pair.png): the same request layout with two fixed tools in the tool block, and the app's tool listing arriving as a tool result at the growing end of the messages. -->
+<figure>
+    <a href="/assets/images/late-tools/list-call-pair.png" class="image-popup"><img class="align-center" src="/assets/images/late-tools/list-call-pair.png" alt="The same request layout with two fixed tools, list and call, inside the tool block from the very first request, before any app is running. When the app starts, the agent calls list and the listing comes back as a tool result at the end of the messages, processed fresh while everything before it stays cached. On the next request the agent calls an app tool through call, and only that call and its result are new. The tool block is the same on every request, so it has one hash."/></a>
+    <figcaption><em>The app's tools arrive as a tool result, at the end of the conversation. The tool block never changes.</em></figcaption>
+</figure>
 
 A few details made this work in practice:
 
