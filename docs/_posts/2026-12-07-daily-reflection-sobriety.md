@@ -252,7 +252,7 @@ If any of the recovery part of this resonated with you, my inbox and the [Uno Di
 
 One day at a time. Catch you in the next one :wave:
 
-[^uitest]: RIP :(
+[^uitest]: RIP
 
 ## Additional Resources
 
