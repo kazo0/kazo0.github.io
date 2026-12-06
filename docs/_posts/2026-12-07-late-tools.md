@@ -11,15 +11,15 @@ In my [three primitives post]({% post_url 2026-12-05-three-primitives %}), there
 
 I figured that one deserved its own story. This is the first of the war stories from the talk, and it's a good one, because we made the mistake, wrote it down as a law of nature, and moved on.
 
-## A Quick Correction First
+## The Order That Matters
 
-In the last post I listed the cached prefix as system, tools, and messages. Those are the right three parts, but the order they go up in the request matters a lot for this story, and for our provider the tool list goes first:
+In the last post I listed the cached prefix in three parts:
 
-1. **Tools:** every tool schema.
-2. **System:** your standing instructions.
+1. **System:** your standing instructions.
+2. **Tools:** every tool you register, serialized to a JSON schema.
 3. **Messages:** the conversation so far.
 
-[Anthropic's caching docs][anthropic-caching] describe the same order: tools, then system, then messages, and a change at one level invalidates that level and everything after it. So a change to the tool list re-pays your system prompt and every message behind it too.
+I also said providers differ in the details, and for this story one detail is everything: where the tool list sits. [Anthropic][anthropic-caching] caches tools, then system, then messages, and a change at one level invalidates that level and everything after it. Our provider puts the tool list first in the request too. So a change to the tool list re-pays your system prompt and every message behind it.
 
 Hold on to that. It's the whole story.
 
@@ -48,11 +48,11 @@ And the run never called a single one of the new tools. Zero out of ten.
 So we re-paid the entire prompt to hand the model ten tools it never touched. AWESOME.
 
 <figure>
-    <a href="/assets/images/late-tools/late-tools-trace.png" class="image-popup"><img class="align-center" src="/assets/images/late-tools/late-tools-trace.png" alt="Requests drawn as bars of tool schemas, system prompt and messages, in that order. Request 1 is processed fresh. On requests 2 to 6, everything the previous request sent comes from the cache and only the new part is processed fresh. On request 7 the app's tools are appended at the end of the tool block, and the whole request is re-paid: the tool schemas, the new app tools, the system prompt and every message, with nothing read from the cache. Below it: 0 of 10 app tools called for the rest of the run."/></a>
+    <a href="/assets/images/late-tools/late-tools-trace.png" class="image-popup"><img class="align-center" src="/assets/images/late-tools/late-tools-trace.png" alt="Requests drawn as bars of tool schemas, system prompt and messages, in our provider's request order. Request 1 is processed fresh. On requests 2 to 6, everything the previous request sent comes from the cache and only the new part is processed fresh. On request 7 the app's tools are appended at the end of the tool block, and the whole request is re-paid: the tool schemas, the new app tools, the system prompt and every message, with nothing read from the cache. Below it: 0 of 10 app tools called for the rest of the run."/></a>
     <figcaption><em>Sorting the app's tools to the end of the list didn't help. The end of the tool block is still the start of the prompt.</em></figcaption>
 </figure>
 
-Why didn't sorting them to the end save us? Go back to the correction. The tool block comes first in the request, so the end of the tool block is still the START of the prompt. At best, sorting could protect the built-in schemas in front of the new tools. The system prompt and the entire conversation sat behind them, and all of it got re-paid.
+Why didn't sorting them to the end save us? Go back to where the tool list sits. For our provider it comes first in the request, so the end of the tool block is still the START of the prompt. At best, sorting could protect the built-in schemas in front of the new tools. The system prompt and the entire conversation sat behind them, and all of it got re-paid.
 
 That was the moment "inherent" stopped being true. It was a design choice we hadn't finished making.
 
