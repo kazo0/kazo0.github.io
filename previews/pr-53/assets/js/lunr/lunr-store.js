@@ -185,15 +185,15 @@ var store = [{
         "url": "/previews/pr-53/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html",
         "teaser": "/previews/pr-53/assets/images/uno-toolkit-hero.png"
       },{
-        "title": "The Tools That Arrive Late",
-        "excerpt":"In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.” I figured that...","categories": ["uno-general"],
-        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
-        "url": "/previews/pr-53/uno-general/2026/12/05/late-tools.html",
-        "teaser": "/previews/pr-53/assets/images/late-tools/hero.png"
-      },{
         "title": "Three Primitives for Building Agents in .NET",
         "excerpt":"I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET....","categories": ["ai"],
         "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching"],
         "url": "/previews/pr-53/ai/2026/12/05/three-primitives.html",
         "teaser": "/previews/pr-53/assets/images/three-primitives/hero.png"
+      },{
+        "title": "The Tools That Arrive Late",
+        "excerpt":"In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.” I figured that...","categories": ["uno-general"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
+        "url": "/previews/pr-53/uno-general/2026/12/07/late-tools.html",
+        "teaser": "/previews/pr-53/assets/images/late-tools/hero.png"
       }]
