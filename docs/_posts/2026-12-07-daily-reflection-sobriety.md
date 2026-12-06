@@ -9,25 +9,32 @@ tags: [personal, recovery, sobriety, daily-reflection, xamarin, maui, uno-platfo
 
 This one is going to be a little different.
 
-I usually write about Uno Platform, controls, and lately a lot about agentic development. Today I want to write about something more personal and then tie it back to the code, because for me the two have always been tangled together. I'm in recovery. I'm sober and clean from alcohol and drugs, and that fact sits underneath a lot of who I am, including the developer part.
+A little tidbit about myself: I am an alcoholic and addict! :grin: Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.
 
-I'm not going to lay out my whole story here, at least not today. That part is mine to tell in my own time. But a piece of it lives in a public GitHub repo and on two app stores, and it feels right to finally talk about it. It's a little app called Daily Reflection. I've spent the better part of a year rebuilding it, and version 4 is now live on both the App Store and Google Play. So let's talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from AI agents.
+Most of my 20's were spent in a very dark and chaotic place, filled with turmoil and self-destruction. I struggled with addiction, depression, and anxiety, with no plans of seeing my 30's. I sit here now, 37 years old, arthritis in both my hands and knees, a full head of baldness, and declining eyesight. And I wouldn't trade it for the world. Getting old sure as hell beats being dead.
 
-## The App I Never Blog About
+Throughout my early recovery, I found that small daily rituals helped me stay grounded and focused on my sobriety. One of those rituals was reading a daily reflection and keeping track of my sober time. Being the nerd that I am, I naturally built a little app to help me with it.
+
+It's called [Daily Reflection][daily-reflection] and I've spent the better part of a year rebuilding it. I'm happy to announce that v4 is now live on both the App Store and Google Play. So let's talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.
+
+## The OG App
 
 Daily Reflection is a small, quiet app that does three things.
 
-It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them, one for every day of the year including February 29.
+It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them.
 
-It counts your sober time. You set the date you got sober and the app tells you how long it's been, either in years, months, and days, or just in days if that's how you like to count it. At the bottom of that screen is a single line: "One day at a time."
+It counts your sobriety time. You set the date you got sober and the app tells you how long it's been, either in years, months, and days, or just in days if that's how you like to count it. At the bottom of that screen is a single line:
+
+> One day at a time.
 
 And it reminds you, with an optional daily notification so the reading shows up at a time that works for you.
 
 <figure>
     <a href="/assets/images/daily-reflection/original-screens.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/original-screens.png" alt="The original 2020 Daily Reflection app showing the reading screen and the sober-time screen on iOS"/></a>
+    <figcaption><em>The original 2020 Daily Reflection app showing the reading screen and the sober-time screen on iOS</em></figcaption>
 </figure>
 
-That's the 2020 version above, and it's the whole app. It's on the [App Store][app-store] as "AA Daily Reflection" and on [Google Play][play-store]. No accounts, no backend, no analytics, no tracking. The tagline on the store graphic is "Recovery, Unity, Service." It's the least commercial thing I've ever shipped and the one I'm most attached to, because reading a daily reflection and counting my time are two small rituals that keep me grounded. I wanted them in my pocket, and I figured if they helped me they might help someone else in the rooms too.
+That's the 2020 version above, and it's the whole app. No accounts, no backend, no analytics, no tracking. The tagline on the store graphic is "Recovery, Unity, Service." It's the least commercial thing I've ever shipped and the one I'm most attached to. I figured if it helped me then it might help someone else in the rooms too.
 
 ## How I Built It Back in 2020
 
@@ -35,14 +42,16 @@ I first built Daily Reflection in the fall of 2020, and I built it the way I bui
 
 Even though it's tiny, I gave it a real layered architecture, because I wanted it testable and I wanted to enjoy working on it. There were four shared `netstandard2.0` libraries:
 
-- **Core**: constants and small helpers, like the `StripHtml` extension that cleans up the reading text.
-- **Data**: the reflection model and database access.
-- **Services**: the business layer, wrapping data and platform features behind interfaces.
-- **Presentation**: the view models, messages, and everything the UI binds to.
+| Layer | What lives there |
+| --- | --- |
+| **Core** | Constants and small helpers, like the `StripHtml` extension that cleans up the reading text. |
+| **Data** | The reflection model and database access. |
+| **Services** | The business layer, wrapping data and platform features behind interfaces. |
+| **Presentation** | The view models, messages, and everything the UI binds to. |
 
-A couple of decisions from back then that I'm still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting. And for the sober-time math I leaned on [NodaTime][nodatime], because "how many years, months, and days between these two dates" is exactly the kind of question that looks trivial and absolutely is not.
+A couple of decisions from back then that I'm still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting.
 
-The part I was proudest of was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in `Startup.cs` roughly like this:
+The fun part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in `Startup.cs` roughly like this:
 
 ```csharp
 Host.CreateDefaultBuilder()
@@ -55,7 +64,7 @@ Host.CreateDefaultBuilder()
     .Build();
 ```
 
-To keep the view models testable I wrapped the platform bits behind interfaces with `Xamarin.Essentials.Interfaces`, and there were NUnit and Moq unit tests plus Xamarin.UITest UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an `INotificationService`. The whole thing built and signed itself through Azure Pipelines.
+To keep the view models testable I wrapped the platform bits behind interfaces with [Xamarin.Essentials.Interfaces][xamarin-essentials-interfaces], and there were NUnit and Moq unit tests plus Xamarin.UITest[^uitest] UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an `INotificationService`. The whole thing built and signed itself through Azure Pipelines.
 
 It got a few small fixes over the next couple of years, and then, honestly, it mostly sat there. It worked, so I stopped touching it.
 
@@ -243,6 +252,8 @@ If any of the recovery part of this resonated with you, my inbox and the [Uno Di
 
 One day at a time. Catch you in the next one :wave:
 
+[^uitest]: RIP :(
+
 ## Additional Resources
 
 - [Daily Reflection on GitHub][gh-daily-reflection]
@@ -265,4 +276,7 @@ One day at a time. Catch you in the next one :wave:
 [toolkit-1651]: https://github.com/unoplatform/uno.toolkit.ui/issues/1651
 [fastlane]: https://fastlane.tools/
 [uno-discord]: https://platform.uno/discord
+[daily-reflection]: https://kazo0.dev/daily-reflection/
+[xamarin-essentials-interfaces]: https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/
+
 {% include links.md %}
