@@ -161,12 +161,6 @@ var store = [{
         "url": "/previews/pr-31/uno-extensions/2026/09/17/msal-cross-platform-auth.html",
         "teaser": "/previews/pr-31/assets/images/uno-extensions-hero.jpg"
       },{
-        "title": "One Day at a Time - Rebuilding Daily Reflection",
-        "excerpt":"This one is going to be a little different. I usually write about Uno Platform, controls, and lately a lot about agentic development. Today I want to write about something more personal and then tie it back to the code, because for me the two have always been tangled together....","categories": ["uno-general"],
-        "tags": ["personal","recovery","sobriety","daily-reflection","xamarin","maui","uno-platform","uno","mvux","agents","migration"],
-        "url": "/previews/pr-31/uno-general/2026/10/01/daily-reflection-sobriety.html",
-        "teaser": "/previews/pr-31/assets/images/daily-reflection/hero.png"
-      },{
         "title": "Semantic Design in Uno Themes - Part 1",
         "excerpt":"A little while back I wrote about hosting three Uno apps inside a single Uno app so you could flip between Material, Cupertino, and Simple live. That demo got at something I’ve been meaning to dig into properly: the Semantic Design Language in Uno Themes. How do you describe the...","categories": ["uno-general"],
         "tags": ["uno-themes","simple","semantic-tokens","design-tokens","theming","material","uno-platform","uno","unoplatform"],
@@ -178,4 +172,28 @@ var store = [{
         "tags": ["uno-themes","uno-themes-8","simple","semantic-tokens","design-tokens","theming","material","uno-platform","uno","unoplatform"],
         "url": "/previews/pr-31/uno-general/2026/10/04/uno-themes-8-runtime-seed-colors.html",
         "teaser": "/previews/pr-31/assets/images/simple-design-semantic-tokens/hero.jpg"
+      },{
+        "title": "Uno Platform 7.0 and the Studio Agent Plugin",
+        "excerpt":"^ I asked Claude to crop the hero image above with the terminal window and it gave itself a Canadian South Park character vibe Uno Platform 7.0 is out, and it’s a big one. The release blog has the headline numbers (about 2x faster and 5x smaller than 6.7), plus...","categories": ["uno-general"],
+        "tags": ["agents","ai","skills","plugin","claude-code","copilot","codex","uno-platform","uno","unoplatform"],
+        "url": "/previews/pr-31/uno-general/2026/11/14/uno-7-agent-plugin.html",
+        "teaser": "/previews/pr-31/assets/images/uno-7-agent-plugin/hero.png"
+      },{
+        "title": "Toolkit Tuesdays: SkeletonView",
+        "excerpt":"Welcome to another edition of Toolkit Tuesdays! In this series, I’ll be highlighting some of the controls and helpers in the Uno Toolkit library. This library is a collection of controls and helpers that we’ve created to make life easier when building apps with Uno Platform. I hope you find...","categories": ["toolkit-tuesday"],
+        "tags": ["uno-toolkit","toolkit","skeletonview","skeletonpresenter","skeleton","loading","shimmer","uno-platform","uno","unoplatform"],
+        "url": "/previews/pr-31/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html",
+        "teaser": "/previews/pr-31/assets/images/uno-toolkit-hero.png"
+      },{
+        "title": "Three Primitives for Building Agents in .NET",
+        "excerpt":"I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET....","categories": ["ai"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching"],
+        "url": "/previews/pr-31/ai/2026/12/05/three-primitives.html",
+        "teaser": "/previews/pr-31/assets/images/three-primitives/hero.png"
+      },{
+        "title": "One Day at a Time - Rebuilding Daily Reflection",
+        "excerpt":"This one is going to be a little different. I usually write about Uno Platform, controls, and lately a lot about agentic development. Today I want to write about something more personal and then tie it back to the code, because for me the two have always been tangled together....","categories": ["uno-general"],
+        "tags": ["personal","recovery","sobriety","daily-reflection","xamarin","maui","uno-platform","uno","mvux","agents","migration"],
+        "url": "/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety.html",
+        "teaser": "/previews/pr-31/assets/images/daily-reflection/hero.png"
       }]
