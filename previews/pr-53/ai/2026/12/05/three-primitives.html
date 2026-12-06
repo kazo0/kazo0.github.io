@@ -1,0 +1,945 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Three Primitives for Building Agents in .NET - dotnet new bald</title>
+<meta name="description" content="I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.">
+
+
+  <meta name="author" content="Steve Bilogan">
+  
+  <meta property="article:author" content="Steve Bilogan">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="dotnet new bald">
+<meta property="og:title" content="Three Primitives for Building Agents in .NET">
+<meta property="og:url" content="https://kazo0.dev/previews/pr-53/ai/2026/12/05/three-primitives.html">
+
+
+  <meta property="og:description" content="I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.">
+
+
+
+  <meta property="og:image" content="https://kazo0.dev/assets/images/three-primitives/hero.png">
+  
+
+
+
+  <meta name="twitter:site" content="@BiloganSteve">
+  <meta name="twitter:title" content="Three Primitives for Building Agents in .NET">
+  <meta name="twitter:description" content="I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.">
+  <meta name="twitter:url" content="https://kazo0.dev/previews/pr-53/ai/2026/12/05/three-primitives.html">
+
+  
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kazo0.dev/assets/images/three-primitives/hero.png">
+    
+  
+
+  
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://kazo0.dev/previews/pr-53/ai/2026/12/05/three-primitives.html">
+
+
+
+
+
+
+
+  <meta name="google-site-verification" content="TpeQI87UtEWc5hC3Uzt01Cf6RH88ojPL7z6OQL0vp9U" />
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/previews/pr-53/feed.xml" type="application/atom+xml" rel="alternate" title="dotnet new bald Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/previews/pr-53/assets/css/main.css?v=1796524769">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+  
+    <script src="https://kit.fontawesome.com/7635bcfdad.js"></script>
+  
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single wide">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/previews/pr-53/">
+          dotnet new bald
+          <span class="site-subtitle">A blog about .NET, Uno Platform, and other things I find interesting.</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/previews/pr-53/about/">About</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <i class="fas fa-search"></i>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  
+    <div class="author__avatar">
+      <a href="https://kazo0.dev/previews/pr-53/">
+        <img src="/assets/images/profile.png" alt="Steve Bilogan" itemprop="image" class="u-photo">
+      </a>
+    </div>
+  
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://kazo0.dev/previews/pr-53/" itemprop="url">Steve Bilogan</a>
+    </h3>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+        <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
+          <i class="fas fa-fw fa-location-dot" aria-hidden="true"></i> <span itemprop="name" class="p-locality">Kingston, Ontario</span>
+        </li>
+      
+
+      
+        
+          
+            <li><a href="https://github.com/kazo0" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-square-github" aria-hidden="true"></i><span class="label">kazo0</span></a></li>
+          
+        
+          
+            <li><a href="https://twitter.com/BiloganSteve" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-square-x-twitter" aria-hidden="true"></i><span class="label">@BiloganSteve</span></a></li>
+          
+        
+          
+            <li><a href="https://www.linkedin.com/in/sbilogan" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-inverse fa-linkedin" aria-hidden="true"></i><span class="label">sbilogan</span></a></li>
+          
+        
+          
+            <li><a href="https://sessionize.com/steve-bilogan/" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-solid fa-fw fa-microphone-lines" aria-hidden="true"></i><span class="label">Sessionize</span></a></li>
+          
+        
+          
+            <li><a href="/daily-reflection/" rel="nofollow noopener noreferrer me"><i class="fa-solid fa-fw fa-book-open" aria-hidden="true"></i><span class="label">Daily Reflection App</span></a></li>
+          
+        
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Three Primitives for Building Agents in .NET">
+    <meta itemprop="description" content="I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind Uno Platform Studio, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.">
+    <meta itemprop="datePublished" content="2026-12-05T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://kazo0.dev/previews/pr-53/ai/2026/12/05/three-primitives.html" class="u-url" itemprop="url">Three Primitives for Building Agents in .NET
+</a>
+          </h1>
+          
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        
+          7 minute read
+        
+      </span>
+    
+  </p>
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <header><h4 class="nav__title">
+<i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu">
+<li><a href="#primitive-1-ichatclient-is-the-httpclient-of-llms">Primitive 1: IChatClient Is the HttpClient of LLMs</a></li>
+<li><a href="#primitive-2-an-agent-turn-is-a-tool-loop">Primitive 2: An Agent Turn Is a Tool Loop</a></li>
+<li><a href="#primitive-3-the-cached-prefix-pays-for-everything">Primitive 3: The Cached Prefix Pays for Everything</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul>
+            </nav>
+          </aside>
+        
+        <img alt="Hero Image" src="/assets/images/three-primitives/hero.png" class="hero-image">
+        <p>I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind <a href="https://platform.uno/studio">Uno Platform Studio</a>, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.</p>
+
+<p>Most of that talk is war stories. Workflow graphs, a router we designed and never shipped, and a skills system we built and then deleted. But none of it lands unless the room shares the same vocabulary first, so the talk opens with a short prelude on three primitives that everything else leans on. If you’re not a .NET developer: each concept transfers. The framework names are the only things that don’t.</p>
+
+<h2 id="primitive-1-ichatclient-is-the-httpclient-of-llms">Primitive 1: <code class="language-plaintext highlighter-rouge">IChatClient</code> Is the <code class="language-plaintext highlighter-rouge">HttpClient</code> of LLMs</h2>
+
+<p>The first one is an analogy .NET folks should immediately recognize. <a href="https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai">Microsoft.Extensions.AI</a> (I’ll call it MEAI) gives you <code class="language-plaintext highlighter-rouge">IChatClient</code>, one interface for talking to any model family. Whatever SDK you use, you bridge it in once and the rest of your code only ever sees <code class="language-plaintext highlighter-rouge">IChatClient</code>:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td>
+<td class="rouge-code"><pre><span class="n">IChatClient</span> <span class="n">client</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OpenAIClient</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">GetChatClient</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">AsIChatClient</span><span class="p">();</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>The part that really matters is the second half of the analogy. Just like <code class="language-plaintext highlighter-rouge">HttpClient</code> has its <code class="language-plaintext highlighter-rouge">DelegatingHandler</code> chain, <code class="language-plaintext highlighter-rouge">IChatClient</code> has <code class="language-plaintext highlighter-rouge">DelegatingChatClient</code>. You wrap a client in another client and you get middleware. Telemetry is a decorator. So is tool calling, which we’ll get to in a second:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td>
+<td class="rouge-code"><pre><span class="n">IChatClient</span> <span class="n">client</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OpenAIClient</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">GetChatClient</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">AsIChatClient</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">AsBuilder</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">UseOpenTelemetry</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">UseFunctionInvocation</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">Build</span><span class="p">();</span>
+
+<span class="n">ChatResponse</span> <span class="n">response</span> <span class="p">=</span> <span class="k">await</span> <span class="n">client</span><span class="p">.</span><span class="nf">GetResponseAsync</span><span class="p">(</span><span class="s">"Explain IChatClient in one sentence."</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">Text</span><span class="p">);</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>The order of those <code class="language-plaintext highlighter-rouge">Use</code> calls is the order of the pipeline, first one outermost. Each position in that chain is a decision with a reason behind it, and moving one changes what the others see.</p>
+
+<p>The builder is only a convenience, though. Each <code class="language-plaintext highlighter-rouge">Use</code> call wraps the client below it, so you can build the same pipeline with plain constructors:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td>
+<td class="rouge-code"><pre><span class="n">IChatClient</span> <span class="n">inner</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OpenAIClient</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">GetChatClient</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">AsIChatClient</span><span class="p">();</span>
+
+<span class="n">IChatClient</span> <span class="n">client</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OpenTelemetryChatClient</span><span class="p">(</span>
+    <span class="k">new</span> <span class="nf">FunctionInvokingChatClient</span><span class="p">(</span><span class="n">inner</span><span class="p">));</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>Written this way, the order reads inside out: the deepest wrapper sits closest to the model, and the outermost one is the client you call. Uno Platform Studio builds its own, much longer chain like this, partly because it holds on to some of the layers it creates. Both styles produce the same pipeline, so use whichever reads better to you.</p>
+
+<figure>
+    <a href="/assets/images/three-primitives/chat-client.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/chat-client.png" alt="Two pipelines side by side. On the HTTP side: HttpClient, a logging DelegatingHandler, a retry DelegatingHandler, your own DelegatingHandler, HttpClientHandler, then any HTTP server. On the Microsoft.Extensions.AI side, step for step: IChatClient, UseOpenTelemetry, UseFunctionInvocation, your own DelegatingChatClient, the AsIChatClient bridge to the provider SDK, then any model."></a>
+    <figcaption><em>Same shape, new payload. If you've written a <code>DelegatingHandler</code>, you already know how to write chat middleware.</em></figcaption>
+</figure>
+
+<h2 id="primitive-2-an-agent-turn-is-a-tool-loop">Primitive 2: An Agent Turn Is a Tool Loop</h2>
+
+<p>Some quick definitions first</p>
+
+<ol>
+  <li>
+    <p>A tool is a C# method you hand to the model, described to it by a name and a JSON schema. The model can’t run anything itself. Instead of answering, it replies with “please call <code class="language-plaintext highlighter-rouge">WriteFile</code> with these arguments.” Your code runs the method, sends the result back, and the model continues.</p>
+  </li>
+  <li>
+    <p>By turn I mean everything between the user’s initial message and the agent’s final answer. Each trip to the model inside it is a round trip, and the tool loop is what keeps making those trips.</p>
+  </li>
+</ol>
+
+<p>You may find other places that define a “turn” as each model call, but they are wrong and I am right. So we’ll stick with this definition throughout.</p>
+
+<p>With MEAI, the tool is just a method and an attribute:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td>
+<td class="rouge-code"><pre><span class="p">[</span><span class="nf">Description</span><span class="p">(</span><span class="s">"Writes a file to the project and returns a status message."</span><span class="p">)]</span>
+<span class="kt">string</span> <span class="nf">WriteFile</span><span class="p">(</span><span class="kt">string</span> <span class="n">path</span><span class="p">,</span> <span class="kt">string</span> <span class="n">contents</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">File</span><span class="p">.</span><span class="nf">WriteAllText</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">contents</span><span class="p">);</span>
+    <span class="k">return</span> <span class="s">$"Wrote </span><span class="p">{</span><span class="n">contents</span><span class="p">.</span><span class="n">Length</span><span class="p">}</span><span class="s"> characters to </span><span class="p">{</span><span class="n">path</span><span class="p">}</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">ChatOptions</span> <span class="n">options</span> <span class="p">=</span> <span class="k">new</span><span class="p">()</span> <span class="p">{</span> <span class="n">Tools</span> <span class="p">=</span> <span class="p">[</span><span class="n">AIFunctionFactory</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span><span class="n">WriteFile</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="s">"WriteFile"</span><span class="p">)]</span> <span class="p">};</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>Not much to it!</p>
+
+<p>The loop itself comes from that <code class="language-plaintext highlighter-rouge">UseFunctionInvocation()</code> call earlier, which adds a <code class="language-plaintext highlighter-rouge">FunctionInvokingChatClient</code> to the pipeline. The model asks for a tool call, the client invokes your method, the result goes back to the model, and it repeats until the model answers with plain text, at which point the turn is complete.</p>
+
+<figure>
+    <a href="/assets/images/three-primitives/tool-loop.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/tool-loop.png" alt="The tool loop inside FunctionInvokingChatClient: a user prompt goes to the model, the model asks for a tool call, your C# method runs, the result is appended to the history and the whole history goes back to the model, repeating until the model answers with final text. Beside it, one example turn for build me a page takes six round trips: ReadFile, WriteFile, Build with errors, WriteFile with the fix, Build succeeded, then the final text."></a>
+    <figcaption><em>One turn, many round trips. Every lap around the loop is a full request.</em></figcaption>
+</figure>
+
+<p>So “build me a page” is never one request. The model asks to read a file, then write one, then build, then read the build errors, then fix them, and around we go. One turn can easily be dozens of round trips.</p>
+
+<p>And here’s the part that spices things up a bit: the API is STATELESS. The model remembers nothing between calls. Every one of those round trips re-sends the entire conversation from byte zero: the system prompt, every tool schema, every message so far.</p>
+
+<p>You can see it right in the MEAI docs’ <a href="https://learn.microsoft.com/dotnet/ai/ichatclient">own chat loop</a>, where you keep the history yourself and pass the whole thing every time:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+</pre></td>
+<td class="rouge-code"><pre><span class="n">List</span><span class="p">&lt;</span><span class="n">ChatMessage</span><span class="p">&gt;</span> <span class="n">history</span> <span class="p">=</span> <span class="p">[];</span>
+<span class="k">while</span> <span class="p">(</span><span class="k">true</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="n">history</span><span class="p">.</span><span class="nf">Add</span><span class="p">(</span><span class="k">new</span><span class="p">(</span><span class="n">ChatRole</span><span class="p">.</span><span class="n">User</span><span class="p">,</span> <span class="n">Console</span><span class="p">.</span><span class="nf">ReadLine</span><span class="p">()));</span>
+
+    <span class="n">ChatResponse</span> <span class="n">response</span> <span class="p">=</span> <span class="k">await</span> <span class="n">client</span><span class="p">.</span><span class="nf">GetResponseAsync</span><span class="p">(</span><span class="n">history</span><span class="p">,</span> <span class="n">options</span><span class="p">);</span>
+    <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="n">response</span><span class="p">);</span>
+
+    <span class="n">history</span><span class="p">.</span><span class="nf">AddMessages</span><span class="p">(</span><span class="n">response</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">FunctionInvokingChatClient</code> does the same thing inside a single turn. Every tool result gets appended, and the whole list goes back up.</p>
+
+<p>Most importantly, you pay per token. Every single time. Now, if only there was some way to make the repeated parts of the request nearly free…</p>
+
+<p><small><em>Man, I love a good segue</em></small></p>
+
+<h2 id="primitive-3-the-cached-prefix-pays-for-everything">Primitive 3: The Cached Prefix Pays for Everything</h2>
+
+<p>The third primitive isn’t even code. It’s economics.</p>
+
+<p>If every request re-sends everything, and you pay per token every time, the bill grows with every round trip of every turn. The thing that saves you is prompt caching: providers cache the byte-identical prefix of a request, and reading a cached prefix is much cheaper (and faster) than processing it from scratch.</p>
+
+<p>The prefix has three parts:</p>
+
+<ol>
+  <li>
+<strong>System:</strong> your standing instructions.</li>
+  <li>
+<strong>Tools:</strong> every tool you register is serialized to a JSON schema and travels with every single request. This one is easy to forget about.</li>
+  <li>
+<strong>Messages:</strong> the conversation so far.</li>
+</ol>
+
+<figure>
+    <a href="/assets/images/three-primitives/cached-prefix.png" class="image-popup"><img class="align-center" src="/assets/images/three-primitives/cached-prefix.png" alt="Three consecutive requests drawn as bars of system prompt, tool schemas and messages. On round trips 2 and 3, everything the previous request already sent is a byte-identical prefix and comes from the cache, and only the new tool call and result are processed fresh. Below them, the same third request with one byte changed at the top of the system prompt re-pays everything after that byte."></a>
+    <figcaption><em>Append to the end and the prefix stays cached. Change one byte at the top and you pay for all of it again.</em></figcaption>
+</figure>
+
+<p>Providers differ in the details. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic</a> caches tools, then system, then messages, and a change at one level invalidates that level and everything after it. <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI</a> needs the entire rendered prefix to match, and even calls out the ordering of your tools as part of it. Either way, a stable prefix is nearly free, and one shifted byte re-pays everything after it.</p>
+
+<p>That’s why so many decisions in our harness look the way they do:</p>
+
+<ul>
+  <li>
+<strong>Stable instructions.</strong> No timestamps or per-request values at the top of the system prompt. Anything dynamic goes at the end.</li>
+  <li>
+<strong>Byte-stable catalogues.</strong> If you inject a list of anything into the prompt, it gets generated in the same order every time.</li>
+  <li>
+<strong>Tool-list identity.</strong> Same tools, same descriptions, same order, on every request. Adding a tool mid-conversation re-pays the whole conversation. Which is exactly one of the mistakes that bit us in the ass at one point.</li>
+  <li>
+<strong>Append-only history.</strong> Rewriting an old message, even just to “clean it up,” throws away the cache for everything after it.</li>
+</ul>
+
+<p>You can see it for yourself. The response tells you how much of each request came out of the cache, through <code class="language-plaintext highlighter-rouge">UsageDetails.CachedInputTokenCount</code>. A tiny piece of middleware shows it on every round trip:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+</pre></td>
+<td class="rouge-code"><pre><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="nc">CacheReportingChatClient</span><span class="p">(</span><span class="n">IChatClient</span> <span class="n">innerClient</span><span class="p">)</span>
+    <span class="p">:</span> <span class="nf">DelegatingChatClient</span><span class="p">(</span><span class="n">innerClient</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="k">override</span> <span class="k">async</span> <span class="n">Task</span><span class="p">&lt;</span><span class="n">ChatResponse</span><span class="p">&gt;</span> <span class="nf">GetResponseAsync</span><span class="p">(</span>
+        <span class="n">IEnumerable</span><span class="p">&lt;</span><span class="n">ChatMessage</span><span class="p">&gt;</span> <span class="n">messages</span><span class="p">,</span>
+        <span class="n">ChatOptions</span><span class="p">?</span> <span class="n">options</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+        <span class="n">CancellationToken</span> <span class="n">cancellationToken</span> <span class="p">=</span> <span class="k">default</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">ChatResponse</span> <span class="n">response</span> <span class="p">=</span> <span class="k">await</span> <span class="k">base</span><span class="p">.</span><span class="nf">GetResponseAsync</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">Usage</span> <span class="k">is</span> <span class="p">{</span> <span class="p">}</span> <span class="n">usage</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"input: </span><span class="p">{</span><span class="n">usage</span><span class="p">.</span><span class="n">InputTokenCount</span><span class="p">}</span><span class="s">, cached: </span><span class="p">{</span><span class="n">usage</span><span class="p">.</span><span class="n">CachedInputTokenCount</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="n">response</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>Put it inside the tool loop so it sees each round trip, not just the end of the turn:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td>
+<td class="rouge-code"><pre><span class="n">IChatClient</span> <span class="n">client</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">OpenAIClient</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">GetChatClient</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+    <span class="p">.</span><span class="nf">AsIChatClient</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">AsBuilder</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">UseFunctionInvocation</span><span class="p">()</span>
+    <span class="p">.</span><span class="nf">Use</span><span class="p">(</span><span class="n">inner</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nf">CacheReportingChatClient</span><span class="p">(</span><span class="n">inner</span><span class="p">))</span>
+    <span class="p">.</span><span class="nf">Build</span><span class="p">();</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>I only overrode <code class="language-plaintext highlighter-rouge">GetResponseAsync</code> to keep it short, so a real one would handle <code class="language-plaintext highlighter-rouge">GetStreamingResponseAsync</code> too. <code class="language-plaintext highlighter-rouge">CachedInputTokenCount</code> is also a fairly recent addition to MEAI, so make sure you’re on a current version.</p>
+
+<p>Now change one character at the top of your system prompt between turns and watch that cached number fall off a cliff. It’s the fastest way I know to get a team to stop treating the cache as a nice-to-have.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>So that’s the prelude to building an agent harness! Everything else in the talk (the workflow graphs, the router that never shipped, the skills system we deleted, the never-ending saga that is context engineering) is what happened next. If you’d like those war stories written up too, let me know!</p>
+
+<p>Catch you in the next one <img class="emoji" title=":wave:" alt=":wave:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f44b.png" height="20" width="20"></p>
+
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time></p>
+
+
+      </footer>
+
+      
+
+      
+
+  <nav class="pagination" aria-label="Post pagination">
+    
+      <a href="/previews/pr-53/uno-general/2026/12/05/late-tools.html" class="pagination--pager" title="The Tools That Arrive Late">Previous</a>
+    
+    
+      <a href="#" class="pagination--pager disabled">Next</a>
+    
+  </nav>
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h2 class="page__related-title">You may also enjoy</h2>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/late-tools/hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/uno-general/2026/12/05/late-tools.html" rel="permalink">The Tools That Arrive Late
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          8 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool m...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/uno-toolkit-hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html" rel="permalink">Toolkit Tuesdays: SkeletonView
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-11-17T00:00:00+00:00">November 17, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          9 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Welcome to another edition of Toolkit Tuesdays! In this series, I’ll be highlighting some of the controls and helpers in the [Uno Toolkit][toolkit-homepage] ...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/uno-7-agent-plugin/hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/uno-general/2026/11/14/uno-7-agent-plugin.html" rel="permalink">Uno Platform 7.0 and the Studio Agent Plugin
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-11-14T00:00:00+00:00">November 14, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          8 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">^ I asked Claude to crop the hero image above with the terminal window and it gave itself a Canadian South Park character vibe
+
+
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/simple-design-semantic-tokens/hero.jpg" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/uno-general/2026/10/04/uno-themes-8-runtime-seed-colors.html" rel="permalink">Semantic Design in Uno Themes - Part 2
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-10-04T00:00:00+00:00">October 4, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          7 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">In Part 1 of this little series I dug into the Semantic Design Language in Uno Themes: semantic styles that let your XAML ask for a ROLE like FilledButtonSty...</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+</div>
+      
+    </div>
+
+    
+      <div class="search-content">
+        
+<div class="search-content__inner-wrap">
+<form class="search-content__form" onkeydown="return event.key != 'Enter';" role="search">
+    <label class="sr-only" for="search">
+      Enter your search term...
+    </label>
+    <input type="search" id="search" class="search-input" tabindex="-1" placeholder="Enter your search term...">
+  </form>
+  <div id="results" class="results"></div>
+</div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+
+    
+      <li><a href="/previews/pr-53/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">© 2026 <a href="https://kazo0.dev">dotnet new bald</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+
+  <script src="/previews/pr-53/assets/js/main.min.js"></script>
+
+
+
+
+
+<script src="/previews/pr-53/assets/js/lunr/lunr.min.js"></script>
+<script src="/previews/pr-53/assets/js/lunr/lunr-store.js"></script>
+<script src="/previews/pr-53/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+
+
+
+
+  </body>
+</html>

@@ -1,0 +1,906 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en-US" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>The Tools That Arrive Late - dotnet new bald</title>
+<meta name="description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+
+
+  <meta name="author" content="Steve Bilogan">
+  
+  <meta property="article:author" content="Steve Bilogan">
+  
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="dotnet new bald">
+<meta property="og:title" content="The Tools That Arrive Late">
+<meta property="og:url" content="https://kazo0.dev/previews/pr-53/uno-general/2026/12/05/late-tools.html">
+
+
+  <meta property="og:description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+
+
+
+  <meta property="og:image" content="https://kazo0.dev/assets/images/late-tools/hero.png">
+  
+
+
+
+  <meta name="twitter:site" content="@BiloganSteve">
+  <meta name="twitter:title" content="The Tools That Arrive Late">
+  <meta name="twitter:description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+  <meta name="twitter:url" content="https://kazo0.dev/previews/pr-53/uno-general/2026/12/05/late-tools.html">
+
+  
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://kazo0.dev/assets/images/late-tools/hero.png">
+    
+  
+
+  
+
+
+
+
+
+  <meta property="article:published_time" content="2026-12-05T00:00:00+00:00">
+
+
+
+
+
+
+<link rel="canonical" href="https://kazo0.dev/previews/pr-53/uno-general/2026/12/05/late-tools.html">
+
+
+
+
+
+
+
+  <meta name="google-site-verification" content="TpeQI87UtEWc5hC3Uzt01Cf6RH88ojPL7z6OQL0vp9U" />
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/previews/pr-53/feed.xml" type="application/atom+xml" rel="alternate" title="dotnet new bald Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/previews/pr-53/assets/css/main.css?v=1796524769">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+  
+    <script src="https://kit.fontawesome.com/7635bcfdad.js"></script>
+  
+
+
+    <!-- start custom head snippets -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single wide">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    
+
+
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        
+        <a class="site-title" href="/previews/pr-53/">
+          dotnet new bald
+          <span class="site-subtitle">A blog about .NET, Uno Platform, and other things I find interesting.</span>
+        </a>
+        <ul class="visible-links"><li class="masthead__menu-item">
+              <a href="/previews/pr-53/about/">About</a>
+            </li></ul>
+        
+        <button class="search__toggle" type="button">
+          <span class="visually-hidden">Toggle search</span>
+          <i class="fas fa-search"></i>
+        </button>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+    <div class="initial-content">
+      
+
+
+
+
+
+<div id="main" role="main">
+  
+
+  <div class="sidebar sticky">
+  
+
+
+
+<div itemscope itemtype="https://schema.org/Person" class="h-card">
+
+  
+    <div class="author__avatar">
+      <a href="https://kazo0.dev/previews/pr-53/">
+        <img src="/assets/images/profile.png" alt="Steve Bilogan" itemprop="image" class="u-photo">
+      </a>
+    </div>
+  
+
+  <div class="author__content">
+    <h3 class="author__name p-name" itemprop="name">
+      <a class="u-url" rel="me" href="https://kazo0.dev/previews/pr-53/" itemprop="url">Steve Bilogan</a>
+    </h3>
+    
+  </div>
+
+  <div class="author__urls-wrapper">
+    <button class="btn btn--inverse">Follow</button>
+    <ul class="author__urls social-icons">
+      
+        <li itemprop="homeLocation" itemscope itemtype="https://schema.org/Place">
+          <i class="fas fa-fw fa-location-dot" aria-hidden="true"></i> <span itemprop="name" class="p-locality">Kingston, Ontario</span>
+        </li>
+      
+
+      
+        
+          
+            <li><a href="https://github.com/kazo0" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-square-github" aria-hidden="true"></i><span class="label">kazo0</span></a></li>
+          
+        
+          
+            <li><a href="https://twitter.com/BiloganSteve" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-square-x-twitter" aria-hidden="true"></i><span class="label">@BiloganSteve</span></a></li>
+          
+        
+          
+            <li><a href="https://www.linkedin.com/in/sbilogan" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-brands fa-fw fa-inverse fa-linkedin" aria-hidden="true"></i><span class="label">sbilogan</span></a></li>
+          
+        
+          
+            <li><a href="https://sessionize.com/steve-bilogan/" rel="nofollow noopener noreferrer me" itemprop="sameAs"><i class="fa-solid fa-fw fa-microphone-lines" aria-hidden="true"></i><span class="label">Sessionize</span></a></li>
+          
+        
+          
+            <li><a href="/daily-reflection/" rel="nofollow noopener noreferrer me"><i class="fa-solid fa-fw fa-book-open" aria-hidden="true"></i><span class="label">Daily Reflection App</span></a></li>
+          
+        
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+
+      <!--
+  <li>
+    <a href="http://link-to-whatever-social-network.com/user/" itemprop="sameAs" rel="nofollow noopener noreferrer me">
+      <i class="fas fa-fw" aria-hidden="true"></i> Custom Social Profile Link
+    </a>
+  </li>
+-->
+    </ul>
+  </div>
+</div>
+
+  
+  
+  </div>
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="The Tools That Arrive Late">
+    <meta itemprop="description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+    <meta itemprop="datePublished" content="2026-12-05T00:00:00+00:00">
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="https://kazo0.dev/previews/pr-53/uno-general/2026/12/05/late-tools.html" class="u-url" itemprop="url">The Tools That Arrive Late
+</a>
+          </h1>
+          
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+        
+          8 minute read
+        
+      </span>
+    
+  </p>
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+          <aside class="sidebar__right ">
+            <nav class="toc">
+              <header><h4 class="nav__title">
+<i class="fas fa-file-alt"></i> On this page</h4></header>
+              <ul class="toc__menu">
+<li><a href="#a-quick-correction-first">A Quick Correction First</a></li>
+<li><a href="#the-tools-we-didnt-know-about">The Tools We Didn’t Know About</a></li>
+<li><a href="#the-trace">The Trace</a></li>
+<li><a href="#the-fix-stop-changing-the-list">The Fix: Stop Changing the List</a></li>
+<li><a href="#the-guard">The Guard</a></li>
+<li><a href="#the-bill">The Bill</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul>
+            </nav>
+          </aside>
+        
+        <img alt="Hero Image" src="/assets/images/late-tools/hero.png" class="hero-image">
+        <p>In my <a href="/ai/2026/12/05/three-primitives.html">three primitives post</a>, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”</p>
+
+<p>I figured that one deserved its own story. This is the first of the war stories from the talk, and it’s a good one, because we made the mistake, wrote it down as a law of nature, and moved on.</p>
+
+<!-- TODO: hero image for the post (hero.png). The deck's "The tools that arrive late" incident-record slide would work, or a tool list growing mid-conversation with the cached prefix breaking at that point. -->
+
+<h2 id="a-quick-correction-first">A Quick Correction First</h2>
+
+<p>In the last post I listed the cached prefix as system, tools, and messages. Those are the right three parts, but the order they go up in the request matters a lot for this story, and for our provider the tool list goes first:</p>
+
+<ol>
+  <li>
+<strong>Tools:</strong> every tool schema.</li>
+  <li>
+<strong>System:</strong> your standing instructions.</li>
+  <li>
+<strong>Messages:</strong> the conversation so far.</li>
+</ol>
+
+<p><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic’s caching docs</a> describe the same order: tools, then system, then messages, and a change at one level invalidates that level and everything after it. So a change to the tool list re-pays your system prompt and every message behind it too.</p>
+
+<p>Hold on to that. It’s the whole story.</p>
+
+<h2 id="the-tools-we-didnt-know-about">The Tools We Didn’t Know About</h2>
+
+<p><a href="https://platform.uno/studio">Uno Platform Studio</a> previews the app it’s generating while it works. And the running app can publish tools of its own. Today those come from <a href="https://platform.uno/hot-design/">Hot Design</a>: switch the preview’s theme, change the form factor, take a screenshot of a page, that kind of thing.</p>
+
+<p>The catch is when those tools exist. They only show up once there’s an app running. They change when the app reloads, and they vanish when it closes. So they appear somewhere in the middle of a generation, long after the conversation started.</p>
+
+<p>The obvious move is to add them to the tool list when they show up. So that’s what we did. (Our very first attempt didn’t even reach the model, but that’s a story for another day.)</p>
+
+<p>We weren’t completely naive about it. We knew the tool list was part of the cache key, so we sorted the app’s tools to the END of the list. The thinking was that the built-in tools at the front would stay byte-identical and stay cached, and only the new bit at the end would cost anything.</p>
+
+<p>There was still a cost when the app’s tools showed up, and we knew it. So we wrote it down in our design record as “accepted, inherent to a dynamic tool surface.”</p>
+
+<p>Inherent. Nothing to be done. Very official.</p>
+
+<h2 id="the-trace">The Trace</h2>
+
+<p>Then we traced one real generation run, request by request.</p>
+
+<p>The app’s tools arrived at the seventh request. That request re-sent the entire prompt with nothing read from the cache. Full price.</p>
+
+<p>And the run never called a single one of the new tools. Zero out of ten.</p>
+
+<p>So we re-paid the entire prompt to hand the model ten tools it never touched. AWESOME.</p>
+
+<!-- TODO: diagram of request 7 (late-tools-trace.png): requests 1 to 6 with the tools + system + messages prefix cached, then request 7 where the tool block grows at its end and everything after it (system prompt, whole conversation) turns uncached. -->
+
+<p>Why didn’t sorting them to the end save us? Go back to the correction. The tool block comes first in the request, so the end of the tool block is still the START of the prompt. At best, sorting could protect the built-in schemas in front of the new tools. The system prompt and the entire conversation sat behind them, and all of it got re-paid.</p>
+
+<p>That was the moment “inherent” stopped being true. It was a design choice we hadn’t finished making.</p>
+
+<h2 id="the-fix-stop-changing-the-list">The Fix: Stop Changing the List</h2>
+
+<p>The fix sounds almost too simple. If a tool can show up mid-conversation, it doesn’t belong in the tool list.</p>
+
+<p>Instead, the agent always gets the same two tools, from the first request to the last, whether an app is running or not:</p>
+
+<ol>
+  <li>One that lists what the running app offers right now.</li>
+  <li>One that calls a listed tool by name.</li>
+</ol>
+
+<p>Here’s a sketch of the idea with Microsoft.Extensions.AI. The catalogue type is made up, but the shape is the point:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+</pre></td>
+<td class="rouge-code"><pre><span class="n">AITool</span><span class="p">[]</span> <span class="n">appTools</span> <span class="p">=</span>
+<span class="p">[</span>
+    <span class="n">AIFunctionFactory</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span>
+        <span class="p">()</span> <span class="p">=&gt;</span> <span class="n">catalogue</span><span class="p">.</span><span class="nf">Describe</span><span class="p">(),</span>
+        <span class="s">"list_app_tools"</span><span class="p">,</span>
+        <span class="s">"Lists the tools the previewed app offers right now, with each tool's input schema."</span><span class="p">),</span>
+
+    <span class="n">AIFunctionFactory</span><span class="p">.</span><span class="nf">Create</span><span class="p">(</span>
+        <span class="p">(</span><span class="kt">string</span> <span class="n">name</span><span class="p">,</span> <span class="n">JsonElement</span> <span class="n">arguments</span><span class="p">,</span> <span class="n">CancellationToken</span> <span class="n">cancellationToken</span><span class="p">)</span> <span class="p">=&gt;</span>
+            <span class="n">catalogue</span><span class="p">.</span><span class="nf">InvokeAsync</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">arguments</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">),</span>
+        <span class="s">"call_app_tool"</span><span class="p">,</span>
+        <span class="s">"Calls one tool from list_app_tools by its exact name. Pass {} as arguments if it takes none."</span><span class="p">),</span>
+<span class="p">];</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>Not much to it! The catalogue behind those two can change as often as it likes. Their schemas never do.</p>
+
+<p>The nice part is where the list of app tools ends up. It comes back as a tool result, and tool results land at the end of the conversation. That’s the one place in the request where new bytes are cheap, because nothing comes after them. The prefix doesn’t move at all.</p>
+
+<!-- TODO: diagram of the pair (list-call-pair.png): the same request layout with two fixed tools in the tool block, and the app's tool listing arriving as a tool result at the growing end of the messages. -->
+
+<p>A few details made this work in practice:</p>
+
+<ul>
+  <li>The listing answers honestly in every state: tools available, switched off, no app running, the app offers none, or the app is still starting. That last one tells the model to carry on rather than poll.</li>
+  <li>The call tool does what the provider used to do for free: exact name matching, a check of the arguments against the tool’s published schema, and one error that names every problem and hands back the schema. An unknown name gets the list of names that do exist.</li>
+  <li>Sub-agents get the same pair, so their tool list still matches the parent’s. The one app tool a sub-agent isn’t allowed to use gets refused when it’s called. Before, we filtered it out of their list, which was a difference in the prefix.</li>
+  <li>Users never see the indirection. Tool cards and transcripts show the app tool that actually ran, not <code class="language-plaintext highlighter-rouge">call_app_tool</code>.</li>
+</ul>
+
+<p>And we got to delete things, which is always my favorite part. A per-run tool provider, a sync between turns, a last-known-good copy of the list, and a three-strikes rule for dropping it. All of that machinery existed purely to limit the cache damage of a list that kept changing.</p>
+
+<h2 id="the-guard">The Guard</h2>
+
+<p>This is the part I’d steal for your own agents. We added a small chat-client wrapper to the pipeline that hashes the tool list on every request and logs a warning the moment it changes:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
+<td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+</pre></td>
+<td class="rouge-code"><pre><span class="k">public</span> <span class="k">sealed</span> <span class="k">class</span> <span class="nc">ToolListWatchChatClient</span><span class="p">(</span><span class="n">IChatClient</span> <span class="n">innerClient</span><span class="p">,</span> <span class="n">ILogger</span> <span class="n">logger</span><span class="p">)</span>
+    <span class="p">:</span> <span class="nf">DelegatingChatClient</span><span class="p">(</span><span class="n">innerClient</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="kt">string</span><span class="p">?</span> <span class="n">_lastHash</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="n">Task</span><span class="p">&lt;</span><span class="n">ChatResponse</span><span class="p">&gt;</span> <span class="nf">GetResponseAsync</span><span class="p">(</span>
+        <span class="n">IEnumerable</span><span class="p">&lt;</span><span class="n">ChatMessage</span><span class="p">&gt;</span> <span class="n">messages</span><span class="p">,</span>
+        <span class="n">ChatOptions</span><span class="p">?</span> <span class="n">options</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+        <span class="n">CancellationToken</span> <span class="n">cancellationToken</span> <span class="p">=</span> <span class="k">default</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nf">Check</span><span class="p">(</span><span class="n">options</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">base</span><span class="p">.</span><span class="nf">GetResponseAsync</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">override</span> <span class="n">IAsyncEnumerable</span><span class="p">&lt;</span><span class="n">ChatResponseUpdate</span><span class="p">&gt;</span> <span class="nf">GetStreamingResponseAsync</span><span class="p">(</span>
+        <span class="n">IEnumerable</span><span class="p">&lt;</span><span class="n">ChatMessage</span><span class="p">&gt;</span> <span class="n">messages</span><span class="p">,</span>
+        <span class="n">ChatOptions</span><span class="p">?</span> <span class="n">options</span> <span class="p">=</span> <span class="k">null</span><span class="p">,</span>
+        <span class="n">CancellationToken</span> <span class="n">cancellationToken</span> <span class="p">=</span> <span class="k">default</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="nf">Check</span><span class="p">(</span><span class="n">options</span><span class="p">);</span>
+        <span class="k">return</span> <span class="k">base</span><span class="p">.</span><span class="nf">GetStreamingResponseAsync</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">cancellationToken</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">void</span> <span class="nf">Check</span><span class="p">(</span><span class="n">ChatOptions</span><span class="p">?</span> <span class="n">options</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="kt">var</span> <span class="n">tools</span> <span class="p">=</span> <span class="n">options</span><span class="p">?.</span><span class="n">Tools</span> <span class="p">??</span> <span class="p">[];</span>
+        <span class="kt">string</span> <span class="n">text</span> <span class="p">=</span> <span class="kt">string</span><span class="p">.</span><span class="nf">Join</span><span class="p">(</span><span class="sc">'\n'</span><span class="p">,</span> <span class="n">tools</span><span class="p">.</span><span class="nf">Select</span><span class="p">(</span><span class="n">t</span> <span class="p">=&gt;</span>
+            <span class="s">$"</span><span class="p">{</span><span class="n">t</span><span class="p">.</span><span class="n">Name</span><span class="p">}</span><span class="s">|</span><span class="p">{</span><span class="n">t</span><span class="p">.</span><span class="n">Description</span><span class="p">}</span><span class="s">|</span><span class="p">{(</span><span class="n">t</span> <span class="k">as</span> <span class="n">AIFunctionDeclaration</span><span class="p">)?.</span><span class="n">JsonSchema</span><span class="p">.</span><span class="nf">GetRawText</span><span class="p">()}</span><span class="s">"</span><span class="p">));</span>
+        <span class="kt">string</span> <span class="n">hash</span> <span class="p">=</span> <span class="n">Convert</span><span class="p">.</span><span class="nf">ToHexString</span><span class="p">(</span><span class="n">SHA256</span><span class="p">.</span><span class="nf">HashData</span><span class="p">(</span><span class="n">Encoding</span><span class="p">.</span><span class="n">UTF8</span><span class="p">.</span><span class="nf">GetBytes</span><span class="p">(</span><span class="n">text</span><span class="p">)))[..</span><span class="m">12</span><span class="p">];</span>
+
+        <span class="k">if</span> <span class="p">(</span><span class="n">_lastHash</span> <span class="k">is</span> <span class="n">not</span> <span class="k">null</span> <span class="p">&amp;&amp;</span> <span class="n">_lastHash</span> <span class="p">!=</span> <span class="n">hash</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">logger</span><span class="p">.</span><span class="nf">LogWarning</span><span class="p">(</span>
+                <span class="s">"Tool list changed ({Old} -&gt; {New}). The next request re-pays the whole prompt."</span><span class="p">,</span>
+                <span class="n">_lastHash</span><span class="p">,</span> <span class="n">hash</span><span class="p">);</span>
+        <span class="p">}</span>
+
+        <span class="n">_lastHash</span> <span class="p">=</span> <span class="n">hash</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></td>
+</tr></tbody></table></code></pre></div></div>
+
+<p>It’s the same pattern as the <code class="language-plaintext highlighter-rouge">CacheReportingChatClient</code> from the last post, just watching the other end of the problem. Register it after <code class="language-plaintext highlighter-rouge">UseFunctionInvocation()</code> in the builder so it sits inside the tool loop and sees every round trip. This sketch keeps one hash per client instance, so give each agent its own. We also have a test that drives the real agent through an app starting, its tools changing, and the app closing, and asserts there was exactly one hash the whole way through.</p>
+
+<h2 id="the-bill">The Bill</h2>
+
+<p>Nothing’s free, so here’s what this cost us.</p>
+
+<p>First, the provider used to enforce each app tool’s schema while the model was writing the call. Behind the pair, it can’t, since the model is just filling in a name and a blob of arguments. So argument mistakes are possible now, and our call tool’s argument check is the safety net.</p>
+
+<p>That showed up in the very first live run. The model sent a number where the screenshot tool wanted text. The check caught it, handed back the schema, and we fixed the instruction that names the call. So the safety net works, and we needed it right away.</p>
+
+<p>Second, every listing spends a couple of thousand tokens of conversation. Our own estimate is that the pair comes out ahead as long as the agent lists the app’s tools only a few times per run. That’s an estimate, though, not a measurement.</p>
+
+<p>And to be honest about the numbers: the evidence we have after the change is stability, not savings. One traced run made 74 requests on a single tool-list hash across two app reloads. That run happened to call no app tools at all (other runs did), so it proves the list stays put, not that the tools get used. Those runs were also all made before the final version of the change landed. We don’t have a clean before-and-after cost number, so I’m not going to make one up.</p>
+
+<p>This also only covers the previewed app’s tools. Our built-in tools are still ordinary entries in the list, because they’re there from the very first request anyway.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>The part that still gets me is how confidently we wrote down “inherent.” One trace later, it wasn’t. If you’ve got something in your own records that says a cost is just the price of doing business, it might be worth putting a trace on it.</p>
+
+<p>And if your agent has tools that can show up mid-conversation, keep them out of your tool list. Give the model a fixed way to ask for them instead, and put a hash on that list so you find out the moment it changes.</p>
+
+<p>Catch you in the next one <img class="emoji" title=":wave:" alt=":wave:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f44b.png" height="20" width="20"></p>
+
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time></p>
+
+
+      </footer>
+
+      
+
+      
+
+  <nav class="pagination" aria-label="Post pagination">
+    
+      <a href="/previews/pr-53/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html" class="pagination--pager" title="Toolkit Tuesdays: SkeletonView">Previous</a>
+    
+    
+      <a href="/previews/pr-53/ai/2026/12/05/three-primitives.html" class="pagination--pager" title="Three Primitives for Building Agents in .NET">Next</a>
+    
+  </nav>
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+    <div class="page__related">
+      <h2 class="page__related-title">You may also enjoy</h2>
+      <div class="grid__wrapper">
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/three-primitives/hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/ai/2026/12/05/three-primitives.html" rel="permalink">Three Primitives for Building Agents in .NET
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-12-05T00:00:00+00:00">December 5, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          7 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/uno-toolkit-hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/toolkit-tuesday/2026/11/17/toolkit-tuesday-skeletonview.html" rel="permalink">Toolkit Tuesdays: SkeletonView
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-11-17T00:00:00+00:00">November 17, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          9 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">Welcome to another edition of Toolkit Tuesdays! In this series, I’ll be highlighting some of the controls and helpers in the [Uno Toolkit][toolkit-homepage] ...</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/uno-7-agent-plugin/hero.png" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/uno-general/2026/11/14/uno-7-agent-plugin.html" rel="permalink">Uno Platform 7.0 and the Studio Agent Plugin
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-11-14T00:00:00+00:00">November 14, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          8 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">^ I asked Claude to crop the hero image above with the terminal window and it gave itself a Canadian South Park character vibe
+
+
+</p>
+  </article>
+</div>
+
+        
+          
+
+
+
+
+<div class="grid__item">
+  <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+    
+      <div class="archive__item-teaser">
+        <img src="/assets/images/simple-design-semantic-tokens/hero.jpg" alt="">
+      </div>
+    
+    <h2 class="archive__item-title no_toc p-name" itemprop="headline">
+      
+        <a class="u-url" href="/previews/pr-53/uno-general/2026/10/04/uno-themes-8-runtime-seed-colors.html" rel="permalink">Semantic Design in Uno Themes - Part 2
+</a>
+      
+    </h2>
+    
+
+
+  <p class="page__meta">
+    
+      
+      <span class="page__meta-date">
+        <i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i>
+        
+        <time datetime="2026-10-04T00:00:00+00:00">October 4, 2026</time>
+      </span>
+    
+
+    <span class="page__meta-sep"></span>
+
+    
+      
+      
+
+      <span class="page__meta-readtime">
+        <i class="far fa-fw fa-clock" aria-hidden="true"></i>
+        
+          7 minute read
+        
+      </span>
+    
+  </p>
+
+
+    <p class="archive__item-excerpt p-summary" itemprop="description">In Part 1 of this little series I dug into the Semantic Design Language in Uno Themes: semantic styles that let your XAML ask for a ROLE like FilledButtonSty...</p>
+  </article>
+</div>
+
+        
+      </div>
+    </div>
+  
+  
+</div>
+      
+    </div>
+
+    
+      <div class="search-content">
+        
+<div class="search-content__inner-wrap">
+<form class="search-content__form" onkeydown="return event.key != 'Enter';" role="search">
+    <label class="sr-only" for="search">
+      Enter your search term...
+    </label>
+    <input type="search" id="search" class="search-input" tabindex="-1" placeholder="Enter your search term...">
+  </form>
+  <div id="results" class="results"></div>
+</div>
+
+      </div>
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        
+
+
+<div class="page__footer-follow">
+  <ul class="social-icons">
+    
+      <li><strong>Follow:</strong></li>
+    
+
+    
+
+    
+      <li><a href="/previews/pr-53/feed.xml"><i class="fas fa-fw fa-square-rss" aria-hidden="true"></i> Feed</a></li>
+    
+  </ul>
+</div>
+
+
+<div class="page__footer-copyright">© 2026 <a href="https://kazo0.dev">dotnet new bald</a>. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+      </footer>
+    </div>
+
+    
+
+  <script src="/previews/pr-53/assets/js/main.min.js"></script>
+
+
+
+
+
+<script src="/previews/pr-53/assets/js/lunr/lunr.min.js"></script>
+<script src="/previews/pr-53/assets/js/lunr/lunr-store.js"></script>
+<script src="/previews/pr-53/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+
+
+
+
+  </body>
+</html>
