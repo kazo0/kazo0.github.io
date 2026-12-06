@@ -93,7 +93,7 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1796524908">
+<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1796577401">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 
@@ -335,7 +335,7 @@
               <header><h4 class="nav__title">
 <i class="fas fa-file-alt"></i> On this page</h4></header>
               <ul class="toc__menu">
-<li><a href="#the-app-i-never-blog-about">The App I Never Blog About</a></li>
+<li><a href="#the-og-app">The OG App</a></li>
 <li><a href="#how-i-built-it-back-in-2020">How I Built It Back in 2020</a></li>
 <li><a href="#xamarin-caught-up-with-me">Xamarin Caught Up With Me</a></li>
 <li><a href="#the-pilot">The Pilot</a></li>
@@ -355,25 +355,34 @@
         <img alt="Hero Image" src="/previews/pr-31/assets/images/daily-reflection/hero.png" class="hero-image">
         <p>This one is going to be a little different.</p>
 
-<p>I usually write about Uno Platform, controls, and lately a lot about agentic development. Today I want to write about something more personal and then tie it back to the code, because for me the two have always been tangled together. I’m in recovery. I’m sober and clean from alcohol and drugs, and that fact sits underneath a lot of who I am, including the developer part.</p>
+<p>A little tidbit about myself: I am an alcoholic and addict! <img class="emoji" title=":grin:" alt=":grin:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f601.png" height="20" width="20"> Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.</p>
 
-<p>I’m not going to lay out my whole story here, at least not today. That part is mine to tell in my own time. But a piece of it lives in a public GitHub repo and on two app stores, and it feels right to finally talk about it. It’s a little app called Daily Reflection. I’ve spent the better part of a year rebuilding it, and version 4 is now live on both the App Store and Google Play. So let’s talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from AI agents.</p>
+<p>Most of my 20’s were spent in a very dark and chaotic place, filled with turmoil and self-destruction. I struggled with addiction, depression, and anxiety, with no plans of seeing my 30’s. I sit here now, 37 years old, arthritis in both my hands and knees, a full head of baldness, and declining eyesight. And I wouldn’t trade it for the world. Getting old sure as hell beats being dead.</p>
 
-<h2 id="the-app-i-never-blog-about">The App I Never Blog About</h2>
+<p>Throughout my early recovery, I found that small daily rituals helped me stay grounded and focused on my sobriety. One of those rituals was reading a daily reflection and keeping track of my sober time. Being the nerd that I am, I naturally built a little app to help me with it.</p>
+
+<p>It’s called <a href="https://kazo0.dev/daily-reflection/">Daily Reflection</a> and I’ve spent the better part of a year rebuilding it. I’m happy to announce that v4 is now live on both the App Store and Google Play. So let’s talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.</p>
+
+<h2 id="the-og-app">The OG App</h2>
 
 <p>Daily Reflection is a small, quiet app that does three things.</p>
 
-<p>It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them, one for every day of the year including February 29.</p>
+<p>It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them.</p>
 
-<p>It counts your sober time. You set the date you got sober and the app tells you how long it’s been, either in years, months, and days, or just in days if that’s how you like to count it. At the bottom of that screen is a single line: “One day at a time.”</p>
+<p>It counts your sobriety time. You set the date you got sober and the app tells you how long it’s been, either in years, months, and days, or just in days if that’s how you like to count it. At the bottom of that screen is a single line:</p>
+
+<blockquote>
+  <p>One day at a time.</p>
+</blockquote>
 
 <p>And it reminds you, with an optional daily notification so the reading shows up at a time that works for you.</p>
 
 <figure>
     <a href="/previews/pr-31/assets/images/daily-reflection/original-screens.png" class="image-popup"><img class="align-center" src="/previews/pr-31/assets/images/daily-reflection/original-screens.png" alt="The original 2020 Daily Reflection app showing the reading screen and the sober-time screen on iOS"></a>
+    <figcaption><em>The original 2020 Daily Reflection app showing the reading screen and the sober-time screen on iOS</em></figcaption>
 </figure>
 
-<p>That’s the 2020 version above, and it’s the whole app. It’s on the <a href="https://apps.apple.com/us/app/aa-daily-reflection/id1536494178">App Store</a> as “AA Daily Reflection” and on <a href="https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection">Google Play</a>. No accounts, no backend, no analytics, no tracking. The tagline on the store graphic is “Recovery, Unity, Service.” It’s the least commercial thing I’ve ever shipped and the one I’m most attached to, because reading a daily reflection and counting my time are two small rituals that keep me grounded. I wanted them in my pocket, and I figured if they helped me they might help someone else in the rooms too.</p>
+<p>That’s the 2020 version above, and it’s the whole app. No accounts, no backend, no analytics, no tracking. The tagline on the store graphic is “Recovery, Unity, Service.” It’s the least commercial thing I’ve ever shipped and the one I’m most attached to. I figured if it helped me then it might help someone else in the rooms too.</p>
 
 <h2 id="how-i-built-it-back-in-2020">How I Built It Back in 2020</h2>
 
@@ -381,20 +390,36 @@
 
 <p>Even though it’s tiny, I gave it a real layered architecture, because I wanted it testable and I wanted to enjoy working on it. There were four shared <code class="language-plaintext highlighter-rouge">netstandard2.0</code> libraries:</p>
 
-<ul>
-  <li>
-<strong>Core</strong>: constants and small helpers, like the <code class="language-plaintext highlighter-rouge">StripHtml</code> extension that cleans up the reading text.</li>
-  <li>
-<strong>Data</strong>: the reflection model and database access.</li>
-  <li>
-<strong>Services</strong>: the business layer, wrapping data and platform features behind interfaces.</li>
-  <li>
-<strong>Presentation</strong>: the view models, messages, and everything the UI binds to.</li>
-</ul>
+<table>
+  <thead>
+    <tr>
+      <th>Layer</th>
+      <th>What lives there</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Core</strong></td>
+      <td>Constants and small helpers, like the <code class="language-plaintext highlighter-rouge">StripHtml</code> extension that cleans up the reading text.</td>
+    </tr>
+    <tr>
+      <td><strong>Data</strong></td>
+      <td>The reflection model and database access.</td>
+    </tr>
+    <tr>
+      <td><strong>Services</strong></td>
+      <td>The business layer, wrapping data and platform features behind interfaces.</td>
+    </tr>
+    <tr>
+      <td><strong>Presentation</strong></td>
+      <td>The view models, messages, and everything the UI binds to.</td>
+    </tr>
+  </tbody>
+</table>
 
-<p>A couple of decisions from back then that I’m still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting. And for the sober-time math I leaned on <a href="https://nodatime.org/">NodaTime</a>, because “how many years, months, and days between these two dates” is exactly the kind of question that looks trivial and absolutely is not.</p>
+<p>A couple of decisions from back then that I’m still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting.</p>
 
-<p>The part I was proudest of was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in <code class="language-plaintext highlighter-rouge">Startup.cs</code> roughly like this:</p>
+<p>The fun part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in <code class="language-plaintext highlighter-rouge">Startup.cs</code> roughly like this:</p>
 
 <div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
 <td class="rouge-gutter gl"><pre class="lineno">1
@@ -417,7 +442,7 @@
 </pre></td>
 </tr></tbody></table></code></pre></div></div>
 
-<p>To keep the view models testable I wrapped the platform bits behind interfaces with <code class="language-plaintext highlighter-rouge">Xamarin.Essentials.Interfaces</code>, and there were NUnit and Moq unit tests plus Xamarin.UITest UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an <code class="language-plaintext highlighter-rouge">INotificationService</code>. The whole thing built and signed itself through Azure Pipelines.</p>
+<p>To keep the view models testable I wrapped the platform bits behind interfaces with <a href="https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/">Xamarin.Essentials.Interfaces</a>, and there were NUnit and Moq unit tests plus Xamarin.UITest<sup id="fnref:uitest" role="doc-noteref"><a href="#fn:uitest" class="footnote" rel="footnote">1</a></sup> UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an <code class="language-plaintext highlighter-rouge">INotificationService</code>. The whole thing built and signed itself through Azure Pipelines.</p>
 
 <p>It got a few small fixes over the next couple of years, and then, honestly, it mostly sat there. It worked, so I stopped touching it.</p>
 
@@ -669,6 +694,13 @@
   <li><a href="https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/material-getting-started.html#seed-color-customization">Seed Color Customization</a></li>
 </ul>
 
+<div class="footnotes" role="doc-endnotes">
+  <ol>
+    <li id="fn:uitest" role="doc-endnote">
+      <p>RIP :( <a href="#fnref:uitest" class="reversefootnote" role="doc-backlink">↩</a></p>
+    </li>
+  </ol>
+</div>
 
         
       </section>
