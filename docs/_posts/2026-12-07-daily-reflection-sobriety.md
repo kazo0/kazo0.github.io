@@ -9,13 +9,13 @@ tags: [personal, recovery, sobriety, daily-reflection, xamarin, maui, uno-platfo
 
 This one is going to be a little different.
 
-A little tidbit about myself: I am an alcoholic and addict! :grin: Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.
+A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.
 
 Most of my 20's were spent in a very dark and chaotic place, filled with turmoil and self-destruction. I struggled with addiction, depression, and anxiety, with no plans of seeing my 30's. I sit here now, 37 years old, arthritis in both my hands and knees, a full head of baldness, and declining eyesight. And I wouldn't trade it for the world. Getting old sure as hell beats being dead.
 
 Throughout my early recovery, I found that small daily rituals helped me stay grounded and focused on my sobriety. One of those rituals was reading a daily reflection and keeping track of my sober time. Being the nerd that I am, I naturally built a little app to help me with it.
 
-It's called [Daily Reflection][daily-reflection] and I've spent the better part of a year rebuilding it. I'm happy to announce that v4 is now live on both the App Store and Google Play. So let's talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.
+It's called [Daily Reflection][daily-reflection] and I've spent the better part of a year rebuilding it. I'm happy to announce that v4 is now live on both the [App Store][app-store] and [Google Play][google-play]. So let's talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.
 
 ## The OG App
 
@@ -23,7 +23,7 @@ Daily Reflection is a small, quiet app that does three things.
 
 It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them.
 
-It counts your sobriety time. You set the date you got sober and the app tells you how long it's been, either in years, months, and days, or just in days if that's how you like to count it. At the bottom of that screen is a single line:
+It counts your sobriety time. You set the date you got sober and the app tells you how long it's been, either in years, months, and days, or just in days if that's how you like to count it. At the bottom of that sobriety time is a single line:
 
 > One day at a time.
 
@@ -51,7 +51,7 @@ Even though it's tiny, I gave it a real layered architecture, because I wanted i
 
 A couple of decisions from back then that I'm still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting.
 
-The fun part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in `Startup.cs` roughly like this:
+The fun[^fun] part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in `Startup.cs` roughly like this:
 
 ```csharp
 Host.CreateDefaultBuilder()
@@ -68,9 +68,9 @@ To keep the view models testable I wrapped the platform bits behind interfaces w
 
 It got a few small fixes over the next couple of years, and then, honestly, it mostly sat there. It worked, so I stopped touching it.
 
-## Xamarin Caught Up With Me
+## Xamarin Died, Along With A Piece Of My Heart
 
-Xamarin is end of life. The tooling moved on, and a codebase pinned to Xamarin.Forms 4.8 is a codebase on borrowed time. My little recovery app was quietly rotting on a foundation the rest of the ecosystem had already left behind. So about a year ago I decided to give it a proper modern foundation, and to do it in a way that would teach me something.
+Xamarin is end of life. The tooling moved on, and a codebase pinned to Xamarin.Forms 4.8 is a codebase on borrowed time. My little recovery app was creeping closer and closer to the app store deadlines to bump to a newer minimum target SDK version. So about a year ago I decided to give it a proper modern foundation, and to do it in a way that would teach me something.
 
 ## The Pilot
 
@@ -94,23 +94,50 @@ What stayed exactly the same is the part I find most encouraging. The business l
 
 ## Letting the Agents Do the Migration
 
-Here's where it connects to what I've been writing about lately. I did not port this app by hand. I drove the migration with AI agents, and I set it up deliberately so I could watch how well that works on a real, if small, production codebase.
+I had done a first pass at migrating the app from XF to MAUI myself, but it was more of a mechanical translation than a thoughtful port. After this initial migration, I had a baseline MAUI app that would be a perfect starting point as something to drive the Uno migration from.
 
-The migration brief lives in the repo as [`prompt.md`][gh-prompt]. It's strict on purpose. The two rules I cared about most:
+This became one of my first real experiments with AI-driven migration. I set it up deliberately so I could watch how well that works on a real, if small, production codebase.
 
-> Uno Platform Docs MCP must be queried before every decision.
->
-> Do not delete or modify the original MAUI project.
+The migration brief lives in the repo as [`prompt.md`][gh-prompt]. It's strict on purpose. The main rule I cared about most:
 
-Don't guess, look it up, and don't break the thing that already works. It's the same idea from my [Agent Skills post]({% post_url 2026-02-23-agent-skills-intro %}), pointed at a migration instead of a feature.
+> Always query Uno Platform Docs MCP before replacing any MAUI API/control/navigation/binding. Include the citation of the doc answer in your explanation for each change.
 
-I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. The full transcript is committed as a `genlog.md`, and it's a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.
+Don't guess, look it up, and don't break the thing that already works. Remember, this was well before we had any sort of [Agent Skills]({% post_url 2026-02-23-agent-skills-intro %}) for Uno Platform or MAUI. We were still deep in the ancient era of prompt engineering.
 
-So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a gap analysis with a twenty-item punch list. Version tracking that hadn't carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind. Then I had it work that list down, one small spec at a time, eleven of them in all.
+I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. The full transcript is committed as a [`genlog.md`][gh-genlog], and it's a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.
 
-<figure>
-    <a href="/assets/images/daily-reflection/gap-analysis.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/gap-analysis.png" alt="The top of the gap analysis punch list in the pilot repo's ANALYSIS.md, the first ten of twenty items needed to bring the Uno port to parity with the Xamarin app"/></a>
-</figure>
+So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a [gap analysis][gh-gap-analysis]. Version tracking that hadn't carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.
+
+
+<details class="transcript" markdown="1">
+<summary>A preview of the gap analysis for just one of the pages</summary>
+
+This section is a focused, file‑level diff between the **original Xamarin.Forms app** (`heads/DailyReflection.Xamarin/…`) and the **Uno port** (`heads/DailyReflection.Uno/…`). It supersedes the higher‑level §5/§8 by going through every page, service, manifest, and lifecycle hook concretely. Items are grouped by severity:
+
+* 🔴 **Functional gap** — a feature, behaviour or guarantee from the Xamarin app is missing or broken on the Uno port.
+* 🟠 **Behavioural drift** — the feature still works but behaves differently (different data, identifiers, wording, persistence, etc.).
+* 🟡 **Quality / parity issue** — code‑style, testability, or porting cleanliness gaps that don't break the user experience but should be closed.
+
+### 10.1 Daily Reflection page
+
+Reference files:
+* Xamarin: `Views/DailyReflectionView.xaml(.cs)`
+* Uno: `Views/DailyReflectionPage.xaml(.cs)`
+
+| # | Severity | Gap | Detail |
+|---|---|---|---|
+| 10.1.1 | 🔴 | **HTML inline emphasis is lost.** | The DB stores the *Reading* with `<i>…</i>` tags and the copyright string as `From the book <i>Daily Reflections</i><br>…`. Xamarin renders these via `Label TextType="Html"`. The Uno port pipes everything through `HtmlToTextConverter` (`StringExtensions.StripHtml`) and applies a single `FontStyle="Italic"` at the `TextBlock` level. So the *Title* and *Thought* fields lose any inline italics they may carry, the `<br>` in the copyright line collapses, and any future markup added to the DB will silently disappear. Closing the gap requires either a `RichTextBlock` with an inline parser or pre‑processing the DB strings into `Run`s. |
+| 10.1.2 | 🔴 | **Loading & empty/error logic is not equivalent.** | Xamarin combines `HasError` and `GetReflectionCommand.IsRunning` via `AllFalseMultiConverter` so that the content stack hides while the spinner shows. Uno's `ShowContent(bool, bool)` helper returns `Visible` only when both are false — fine — but the `ProgressRing` is layered *under* the StackPanel inside the same `Grid`, while in Xamarin the `ActivityIndicator` is the last child of the `Grid` (so it z‑orders on top). Net effect: on Uno the `ProgressRing` is partially hidden behind whatever content was previously rendered; on Xamarin it sits centred above. |
+| 10.1.3 | 🟠 | **The "first label" iOS workaround is gone.** | Xamarin places an empty `Label TextType="Html"` with `HeightRequest=0` as the first child on iOS only (commented "first element with TextType='Html' doesn't get rendered on first load for some reason"). Because Uno strips HTML entirely, the workaround is moot — but worth flagging in case a future Uno port re‑adds HTML rendering, the same iOS first‑load bug may resurface. |
+| 10.1.4 | 🟠 | **Initial load semantics differ.** | Xamarin: `OnAppearing` calls `vm.Init()` via `MainThread.BeginInvokeOnMainThread`, and `Init` guards via `_initialized` so the call is once‑per‑VM. Uno: `Loaded` fires `GetDailyReflectionCommand.ExecuteAsync(null)` directly with no idempotency guard — every time the page is materialised the command re‑runs. Combined with 10.1.5, this means navigating away and back re‑hits the database. `vm.Init()` is never called on the Uno port at all. |
+| 10.1.5 | 🟠 | **Page lifetime differs.** | Xamarin's Shell holds one `DailyReflectionView`; `OnAppearing` fires per visit. Uno registers `DailyReflectionPage` as `Transient` (App.xaml.cs line 56) and uses `Region.Navigator="Visibility"` — depending on how the region navigator caches, the page may be either kept hidden (singleton‑ish) or recreated. Either way, `Loaded` is *not* the same event boundary as `OnAppearing`. |
+| 10.1.6 | 🟠 | **Toolbar / title placement.** | Xamarin sets `Title="{Binding Date, StringFormat='{0:MMMM d}'}"` on the page so Shell renders it as the navigation‑bar title. Uno injects the formatted date into `CommandBar.Content` instead — visually the title sits inside the toolbar rather than as a navigation title. |
+| 10.1.7 | 🟠 | **`EventToCommand` replaced with code‑behind.** | The `DateChangedEventArgsConverter` in `/Converters` is unused; Uno's `DatePickerFlyout_DatePicked` mutates the VM directly. Functionally equivalent, but moves logic out of XAML. |
+| 10.1.8 | 🟡 | **Automation IDs are not applied.** | `DailyReflectionView.xaml` decorates every label and toolbar item with `AutomationId="{x:Static constants:AutomationConstants.DR_*}"`. The shared `DailyReflection.Core/Constants/AutomationConstants.cs` still ships those constants, but **no Uno page references them**. UI tests written against `DR_Reflection_Title`, `DR_Share_Reflection`, `DR_Change_Date`, etc. will not work against the Uno build. The WinUI equivalent is `AutomationProperties.AutomationId="..."`. |
+| 10.1.9 | 🟡 | **Custom date picker is gone.** | Xamarin uses a `<controls:CustomDatePicker IsVisible="False">` driven by `EventToCommandBehavior` so the *Title‑bar* date format and behaviour stay consistent across Android/iOS via `CustomDatePickerRenderer`. Uno replaces this with `DatePickerFlyout` (modal). Visually different (a popup dialog vs. a focused inline picker) and not customised per‑platform. |
+| 10.1.10 | 🟡 | **Page `Resources` dictionary contains a stale entry.** | `DailyReflectionPage.xaml` declares `<converters:PluralityConverter x:Key="YearsPluralityConverter">` even though it is never bound on this page; that resource only made sense on `SobrietyTimePage`. Likely a copy‑paste leftover. |
+
+</details>
 
 In late July the Uno head moved into the original repo, and that was the real turning point. One pull request, 273 files, and the Xamarin heads were gone. It kept the original bundle ID, so the stores see the new app as an update to the old one instead of a brand new listing.
 
@@ -253,6 +280,7 @@ If any of the recovery part of this resonated with you, my inbox and the [Uno Di
 One day at a time. Catch you in the next one :wave:
 
 [^uitest]: RIP
+[^fun]: Yes, DI is fun, shut up.
 
 ## Additional Resources
 
@@ -269,7 +297,6 @@ One day at a time. Catch you in the next one :wave:
 [gh-picker-issue]: https://github.com/kazo0/DailyReflection/issues/78
 [app-store]: https://apps.apple.com/us/app/aa-daily-reflection/id1536494178
 [play-store]: https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection
-[nodatime]: https://nodatime.org/
 [native-aot-docs]: https://platform.uno/docs/articles/features/native-aot.html
 [seed-colors-docs]: https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/material-getting-started.html#seed-color-customization
 [uno-24768]: https://github.com/unoplatform/uno/issues/24768
@@ -278,5 +305,9 @@ One day at a time. Catch you in the next one :wave:
 [uno-discord]: https://platform.uno/discord
 [daily-reflection]: https://kazo0.dev/daily-reflection/
 [xamarin-essentials-interfaces]: https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/
+[app-store]: https://apps.apple.com/us/app/aa-daily-reflection/id1536494178
+[google-play]: https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection
+[gh-genlog]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md
+[gh-gap-analysis]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app
 
 {% include links.md %}
