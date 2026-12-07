@@ -93,7 +93,7 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1796577451">
+<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1796614678">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 
@@ -318,7 +318,7 @@
       <span class="page__meta-readtime">
         <i class="far fa-clock" aria-hidden="true"></i>
         
-          15 minute read
+          19 minute read
         
       </span>
     
@@ -337,9 +337,11 @@
               <ul class="toc__menu">
 <li><a href="#the-og-app">The OG App</a></li>
 <li><a href="#how-i-built-it-back-in-2020">How I Built It Back in 2020</a></li>
-<li><a href="#xamarin-caught-up-with-me">Xamarin Caught Up With Me</a></li>
+<li><a href="#xamarin-died-along-with-a-piece-of-my-heart">Xamarin Died, Along With A Piece Of My Heart</a></li>
 <li><a href="#the-pilot">The Pilot</a></li>
-<li><a href="#letting-the-agents-do-the-migration">Letting the Agents Do the Migration</a></li>
+<li>
+<a href="#letting-the-agents-do-the-migration">Letting the Agents Do the Migration</a><ul><li><a href="#daily-reflection-page">10.1 Daily Reflection page</a></li></ul>
+</li>
 <li><a href="#what-actually-shipped">What Actually Shipped</a></li>
 <li><a href="#getting-it-to-the-stores">Getting It to the Stores</a></li>
 <li><a href="#whats-new-in-version-4">What’s New in Version 4</a></li>
@@ -355,13 +357,13 @@
         <img alt="Hero Image" src="/previews/pr-31/assets/images/daily-reflection/hero.png" class="hero-image">
         <p>This one is going to be a little different.</p>
 
-<p>A little tidbit about myself: I am an alcoholic and addict! <img class="emoji" title=":grin:" alt=":grin:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f601.png" height="20" width="20"> Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.</p>
+<p>A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.</p>
 
 <p>Most of my 20’s were spent in a very dark and chaotic place, filled with turmoil and self-destruction. I struggled with addiction, depression, and anxiety, with no plans of seeing my 30’s. I sit here now, 37 years old, arthritis in both my hands and knees, a full head of baldness, and declining eyesight. And I wouldn’t trade it for the world. Getting old sure as hell beats being dead.</p>
 
 <p>Throughout my early recovery, I found that small daily rituals helped me stay grounded and focused on my sobriety. One of those rituals was reading a daily reflection and keeping track of my sober time. Being the nerd that I am, I naturally built a little app to help me with it.</p>
 
-<p>It’s called <a href="https://kazo0.dev/daily-reflection/">Daily Reflection</a> and I’ve spent the better part of a year rebuilding it. I’m happy to announce that v4 is now live on both the App Store and Google Play. So let’s talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.</p>
+<p>It’s called <a href="https://kazo0.dev/daily-reflection/">Daily Reflection</a> and I’ve spent the better part of a year rebuilding it. I’m happy to announce that v4 is now live on both the <a href="https://apps.apple.com/us/app/aa-daily-reflection/id1536494178">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection">Google Play</a>. So let’s talk about the app, how I built it the first time, and how it got rebuilt on Uno Platform with a lot of help from Claude.</p>
 
 <h2 id="the-og-app">The OG App</h2>
 
@@ -369,7 +371,7 @@
 
 <p>It shows you a daily reading. The content comes from the book Daily Reflections, a collection of daily meditations written by A.A. members for A.A. members. Each day has a title, a quote from A.A. literature, and a short first-person reflection. There are 366 of them.</p>
 
-<p>It counts your sobriety time. You set the date you got sober and the app tells you how long it’s been, either in years, months, and days, or just in days if that’s how you like to count it. At the bottom of that screen is a single line:</p>
+<p>It counts your sobriety time. You set the date you got sober and the app tells you how long it’s been, either in years, months, and days, or just in days if that’s how you like to count it. At the bottom of that sobriety time is a single line:</p>
 
 <blockquote>
   <p>One day at a time.</p>
@@ -419,7 +421,7 @@
 
 <p>A couple of decisions from back then that I’m still happy with. The content ships as an embedded, read-only SQLite database: all 366 reflections baked into the app as a resource, copied out on first launch and queried by month and day. No network, ever. The app works on a plane or in a basement meeting.</p>
 
-<p>The fun part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in <code class="language-plaintext highlighter-rouge">Startup.cs</code> roughly like this:</p>
+<p>The fun<sup id="fnref:fun" role="doc-noteref"><a href="#fn:fun" class="footnote" rel="footnote">1</a></sup> part was the dependency injection. I ran the full .NET Generic Host inside a Xamarin app, wiring it up in <code class="language-plaintext highlighter-rouge">Startup.cs</code> roughly like this:</p>
 
 <div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
 <td class="rouge-gutter gl"><pre class="lineno">1
@@ -442,13 +444,13 @@
 </pre></td>
 </tr></tbody></table></code></pre></div></div>
 
-<p>To keep the view models testable I wrapped the platform bits behind interfaces with <a href="https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/">Xamarin.Essentials.Interfaces</a>, and there were NUnit and Moq unit tests plus Xamarin.UITest<sup id="fnref:uitest" role="doc-noteref"><a href="#fn:uitest" class="footnote" rel="footnote">1</a></sup> UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an <code class="language-plaintext highlighter-rouge">INotificationService</code>. The whole thing built and signed itself through Azure Pipelines.</p>
+<p>To keep the view models testable I wrapped the platform bits behind interfaces with <a href="https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/">Xamarin.Essentials.Interfaces</a>, and there were NUnit and Moq unit tests plus Xamarin.UITest<sup id="fnref:uitest" role="doc-noteref"><a href="#fn:uitest" class="footnote" rel="footnote">2</a></sup> UI tests. Notifications were the one genuinely platform-specific piece, hidden behind an <code class="language-plaintext highlighter-rouge">INotificationService</code>. The whole thing built and signed itself through Azure Pipelines.</p>
 
 <p>It got a few small fixes over the next couple of years, and then, honestly, it mostly sat there. It worked, so I stopped touching it.</p>
 
-<h2 id="xamarin-caught-up-with-me">Xamarin Caught Up With Me</h2>
+<h2 id="xamarin-died-along-with-a-piece-of-my-heart">Xamarin Died, Along With A Piece Of My Heart</h2>
 
-<p>Xamarin is end of life. The tooling moved on, and a codebase pinned to Xamarin.Forms 4.8 is a codebase on borrowed time. My little recovery app was quietly rotting on a foundation the rest of the ecosystem had already left behind. So about a year ago I decided to give it a proper modern foundation, and to do it in a way that would teach me something.</p>
+<p>Xamarin is end of life. The tooling moved on, and a codebase pinned to Xamarin.Forms 4.8 is a codebase on borrowed time. My little recovery app was creeping closer and closer to the app store deadlines to bump to a newer minimum target SDK version. So about a year ago I decided to give it a proper modern foundation, and to do it in a way that would teach me something.</p>
 
 <h2 id="the-pilot">The Pilot</h2>
 
@@ -476,25 +478,119 @@
 
 <h2 id="letting-the-agents-do-the-migration">Letting the Agents Do the Migration</h2>
 
-<p>Here’s where it connects to what I’ve been writing about lately. I did not port this app by hand. I drove the migration with AI agents, and I set it up deliberately so I could watch how well that works on a real, if small, production codebase.</p>
+<p>I had done a first pass at migrating the app from XF to MAUI myself, but it was more of a mechanical translation than a thoughtful port. After this initial migration, I had a baseline MAUI app that would be a perfect starting point as something to drive the Uno migration from.</p>
 
-<p>The migration brief lives in the repo as <a href="https://github.com/kazo0/DailyReflection/blob/a6b8e56/prompt.md"><code class="language-plaintext highlighter-rouge">prompt.md</code></a>. It’s strict on purpose. The two rules I cared about most:</p>
+<p>This became one of my first real experiments with AI-driven migration. I set it up deliberately so I could watch how well that works on a real, if small, production codebase.</p>
+
+<p>The migration brief lives in the repo as <a href="https://github.com/kazo0/DailyReflection/blob/a6b8e56/prompt.md"><code class="language-plaintext highlighter-rouge">prompt.md</code></a>. It’s strict on purpose. The main rule I cared about most:</p>
 
 <blockquote>
-  <p>Uno Platform Docs MCP must be queried before every decision.</p>
-
-  <p>Do not delete or modify the original MAUI project.</p>
+  <p>Always query Uno Platform Docs MCP before replacing any MAUI API/control/navigation/binding. Include the citation of the doc answer in your explanation for each change.</p>
 </blockquote>
 
-<p>Don’t guess, look it up, and don’t break the thing that already works. It’s the same idea from my <a href="/uno-general/2026/02/23/agent-skills-intro.html">Agent Skills post</a>, pointed at a migration instead of a feature.</p>
+<p>Don’t guess, look it up, and don’t break the thing that already works. Remember, this was well before we had any sort of <a href="/uno-general/2026/02/23/agent-skills-intro.html">Agent Skills</a> for Uno Platform or MAUI. We were still deep in the ancient era of prompt engineering.</p>
 
-<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. The full transcript is committed as a <code class="language-plaintext highlighter-rouge">genlog.md</code>, and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
+<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. The full transcript is committed as a <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md"><code class="language-plaintext highlighter-rouge">genlog.md</code></a>, and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
 
-<p>So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a gap analysis with a twenty-item punch list. Version tracking that hadn’t carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind. Then I had it work that list down, one small spec at a time, eleven of them in all.</p>
+<p>So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app">gap analysis</a>. Version tracking that hadn’t carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.</p>
 
-<figure>
-    <a href="/previews/pr-31/assets/images/daily-reflection/gap-analysis.png" class="image-popup"><img class="align-center" src="/previews/pr-31/assets/images/daily-reflection/gap-analysis.png" alt="The top of the gap analysis punch list in the pilot repo's ANALYSIS.md, the first ten of twenty items needed to bring the Uno port to parity with the Xamarin app"></a>
-</figure>
+<details class="transcript">
+  <summary>A preview of the gap analysis for just one of the pages</summary>
+
+  <p>This section is a focused, file‑level diff between the <strong>original Xamarin.Forms app</strong> (<code class="language-plaintext highlighter-rouge">heads/DailyReflection.Xamarin/…</code>) and the <strong>Uno port</strong> (<code class="language-plaintext highlighter-rouge">heads/DailyReflection.Uno/…</code>). It supersedes the higher‑level §5/§8 by going through every page, service, manifest, and lifecycle hook concretely. Items are grouped by severity:</p>
+
+  <ul>
+    <li>🔴 <strong>Functional gap</strong> — a feature, behaviour or guarantee from the Xamarin app is missing or broken on the Uno port.</li>
+    <li>🟠 <strong>Behavioural drift</strong> — the feature still works but behaves differently (different data, identifiers, wording, persistence, etc.).</li>
+    <li>🟡 <strong>Quality / parity issue</strong> — code‑style, testability, or porting cleanliness gaps that don’t break the user experience but should be closed.</li>
+  </ul>
+
+  <h3 id="daily-reflection-page">10.1 Daily Reflection page</h3>
+
+  <p>Reference files:</p>
+  <ul>
+    <li>Xamarin: <code class="language-plaintext highlighter-rouge">Views/DailyReflectionView.xaml(.cs)</code>
+</li>
+    <li>Uno: <code class="language-plaintext highlighter-rouge">Views/DailyReflectionPage.xaml(.cs)</code>
+</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Severity</th>
+        <th>Gap</th>
+        <th>Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>10.1.1</td>
+        <td>🔴</td>
+        <td><strong>HTML inline emphasis is lost.</strong></td>
+        <td>The DB stores the <em>Reading</em> with <code class="language-plaintext highlighter-rouge">&lt;i&gt;…&lt;/i&gt;</code> tags and the copyright string as <code class="language-plaintext highlighter-rouge">From the book &lt;i&gt;Daily Reflections&lt;/i&gt;&lt;br&gt;…</code>. Xamarin renders these via <code class="language-plaintext highlighter-rouge">Label TextType="Html"</code>. The Uno port pipes everything through <code class="language-plaintext highlighter-rouge">HtmlToTextConverter</code> (<code class="language-plaintext highlighter-rouge">StringExtensions.StripHtml</code>) and applies a single <code class="language-plaintext highlighter-rouge">FontStyle="Italic"</code> at the <code class="language-plaintext highlighter-rouge">TextBlock</code> level. So the <em>Title</em> and <em>Thought</em> fields lose any inline italics they may carry, the <code class="language-plaintext highlighter-rouge">&lt;br&gt;</code> in the copyright line collapses, and any future markup added to the DB will silently disappear. Closing the gap requires either a <code class="language-plaintext highlighter-rouge">RichTextBlock</code> with an inline parser or pre‑processing the DB strings into <code class="language-plaintext highlighter-rouge">Run</code>s.</td>
+      </tr>
+      <tr>
+        <td>10.1.2</td>
+        <td>🔴</td>
+        <td><strong>Loading &amp; empty/error logic is not equivalent.</strong></td>
+        <td>Xamarin combines <code class="language-plaintext highlighter-rouge">HasError</code> and <code class="language-plaintext highlighter-rouge">GetReflectionCommand.IsRunning</code> via <code class="language-plaintext highlighter-rouge">AllFalseMultiConverter</code> so that the content stack hides while the spinner shows. Uno’s <code class="language-plaintext highlighter-rouge">ShowContent(bool, bool)</code> helper returns <code class="language-plaintext highlighter-rouge">Visible</code> only when both are false — fine — but the <code class="language-plaintext highlighter-rouge">ProgressRing</code> is layered <em>under</em> the StackPanel inside the same <code class="language-plaintext highlighter-rouge">Grid</code>, while in Xamarin the <code class="language-plaintext highlighter-rouge">ActivityIndicator</code> is the last child of the <code class="language-plaintext highlighter-rouge">Grid</code> (so it z‑orders on top). Net effect: on Uno the <code class="language-plaintext highlighter-rouge">ProgressRing</code> is partially hidden behind whatever content was previously rendered; on Xamarin it sits centred above.</td>
+      </tr>
+      <tr>
+        <td>10.1.3</td>
+        <td>🟠</td>
+        <td><strong>The “first label” iOS workaround is gone.</strong></td>
+        <td>Xamarin places an empty <code class="language-plaintext highlighter-rouge">Label TextType="Html"</code> with <code class="language-plaintext highlighter-rouge">HeightRequest=0</code> as the first child on iOS only (commented “first element with TextType=’Html’ doesn’t get rendered on first load for some reason”). Because Uno strips HTML entirely, the workaround is moot — but worth flagging in case a future Uno port re‑adds HTML rendering, the same iOS first‑load bug may resurface.</td>
+      </tr>
+      <tr>
+        <td>10.1.4</td>
+        <td>🟠</td>
+        <td><strong>Initial load semantics differ.</strong></td>
+        <td>Xamarin: <code class="language-plaintext highlighter-rouge">OnAppearing</code> calls <code class="language-plaintext highlighter-rouge">vm.Init()</code> via <code class="language-plaintext highlighter-rouge">MainThread.BeginInvokeOnMainThread</code>, and <code class="language-plaintext highlighter-rouge">Init</code> guards via <code class="language-plaintext highlighter-rouge">_initialized</code> so the call is once‑per‑VM. Uno: <code class="language-plaintext highlighter-rouge">Loaded</code> fires <code class="language-plaintext highlighter-rouge">GetDailyReflectionCommand.ExecuteAsync(null)</code> directly with no idempotency guard — every time the page is materialised the command re‑runs. Combined with 10.1.5, this means navigating away and back re‑hits the database. <code class="language-plaintext highlighter-rouge">vm.Init()</code> is never called on the Uno port at all.</td>
+      </tr>
+      <tr>
+        <td>10.1.5</td>
+        <td>🟠</td>
+        <td><strong>Page lifetime differs.</strong></td>
+        <td>Xamarin’s Shell holds one <code class="language-plaintext highlighter-rouge">DailyReflectionView</code>; <code class="language-plaintext highlighter-rouge">OnAppearing</code> fires per visit. Uno registers <code class="language-plaintext highlighter-rouge">DailyReflectionPage</code> as <code class="language-plaintext highlighter-rouge">Transient</code> (App.xaml.cs line 56) and uses <code class="language-plaintext highlighter-rouge">Region.Navigator="Visibility"</code> — depending on how the region navigator caches, the page may be either kept hidden (singleton‑ish) or recreated. Either way, <code class="language-plaintext highlighter-rouge">Loaded</code> is <em>not</em> the same event boundary as <code class="language-plaintext highlighter-rouge">OnAppearing</code>.</td>
+      </tr>
+      <tr>
+        <td>10.1.6</td>
+        <td>🟠</td>
+        <td><strong>Toolbar / title placement.</strong></td>
+        <td>Xamarin sets <code class="language-plaintext highlighter-rouge">Title="{Binding Date, StringFormat='{0:MMMM d}'}"</code> on the page so Shell renders it as the navigation‑bar title. Uno injects the formatted date into <code class="language-plaintext highlighter-rouge">CommandBar.Content</code> instead — visually the title sits inside the toolbar rather than as a navigation title.</td>
+      </tr>
+      <tr>
+        <td>10.1.7</td>
+        <td>🟠</td>
+        <td><strong><code class="language-plaintext highlighter-rouge">EventToCommand</code> replaced with code‑behind.</strong></td>
+        <td>The <code class="language-plaintext highlighter-rouge">DateChangedEventArgsConverter</code> in <code class="language-plaintext highlighter-rouge">/Converters</code> is unused; Uno’s <code class="language-plaintext highlighter-rouge">DatePickerFlyout_DatePicked</code> mutates the VM directly. Functionally equivalent, but moves logic out of XAML.</td>
+      </tr>
+      <tr>
+        <td>10.1.8</td>
+        <td>🟡</td>
+        <td><strong>Automation IDs are not applied.</strong></td>
+        <td>
+<code class="language-plaintext highlighter-rouge">DailyReflectionView.xaml</code> decorates every label and toolbar item with <code class="language-plaintext highlighter-rouge">AutomationId="{x:Static constants:AutomationConstants.DR_*}"</code>. The shared <code class="language-plaintext highlighter-rouge">DailyReflection.Core/Constants/AutomationConstants.cs</code> still ships those constants, but <strong>no Uno page references them</strong>. UI tests written against <code class="language-plaintext highlighter-rouge">DR_Reflection_Title</code>, <code class="language-plaintext highlighter-rouge">DR_Share_Reflection</code>, <code class="language-plaintext highlighter-rouge">DR_Change_Date</code>, etc. will not work against the Uno build. The WinUI equivalent is <code class="language-plaintext highlighter-rouge">AutomationProperties.AutomationId="..."</code>.</td>
+      </tr>
+      <tr>
+        <td>10.1.9</td>
+        <td>🟡</td>
+        <td><strong>Custom date picker is gone.</strong></td>
+        <td>Xamarin uses a <code class="language-plaintext highlighter-rouge">&lt;controls:CustomDatePicker IsVisible="False"&gt;</code> driven by <code class="language-plaintext highlighter-rouge">EventToCommandBehavior</code> so the <em>Title‑bar</em> date format and behaviour stay consistent across Android/iOS via <code class="language-plaintext highlighter-rouge">CustomDatePickerRenderer</code>. Uno replaces this with <code class="language-plaintext highlighter-rouge">DatePickerFlyout</code> (modal). Visually different (a popup dialog vs. a focused inline picker) and not customised per‑platform.</td>
+      </tr>
+      <tr>
+        <td>10.1.10</td>
+        <td>🟡</td>
+        <td><strong>Page <code class="language-plaintext highlighter-rouge">Resources</code> dictionary contains a stale entry.</strong></td>
+        <td>
+<code class="language-plaintext highlighter-rouge">DailyReflectionPage.xaml</code> declares <code class="language-plaintext highlighter-rouge">&lt;converters:PluralityConverter x:Key="YearsPluralityConverter"&gt;</code> even though it is never bound on this page; that resource only made sense on <code class="language-plaintext highlighter-rouge">SobrietyTimePage</code>. Likely a copy‑paste leftover.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</details>
 
 <p>In late July the Uno head moved into the original repo, and that was the real turning point. One pull request, 273 files, and the Xamarin heads were gone. It kept the original bundle ID, so the stores see the new app as an update to the old one instead of a brand new listing.</p>
 
@@ -696,6 +792,9 @@
 
 <div class="footnotes" role="doc-endnotes">
   <ol>
+    <li id="fn:fun" role="doc-endnote">
+      <p>Yes, DI is fun, shut up. <a href="#fnref:fun" class="reversefootnote" role="doc-backlink">↩</a></p>
+    </li>
     <li id="fn:uitest" role="doc-endnote">
       <p>RIP <a href="#fnref:uitest" class="reversefootnote" role="doc-backlink">↩</a></p>
     </li>
