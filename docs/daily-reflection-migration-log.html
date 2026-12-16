@@ -1,0 +1,103 @@
+---
+layout: single
+title: "Watching Copilot Port My App"
+permalink: /daily-reflection/migration-log/
+author_profile: false
+classes: wide
+excerpt: "Browse the full agent transcript of GitHub Copilot porting Daily Reflection from .NET MAUI to Uno Platform."
+header:
+  og_image: /assets/images/daily-reflection/hero.png
+---
+{%- assign log = site.data.daily_reflection_migration_log -%}
+{%- assign raw = "https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md" -%}
+{%- assign notes = site.data.daily_reflection_migration_notes -%}
+{%- capture gap %}
+
+[gap]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app
+{% endcapture -%}
+
+<p>This is the full transcript from <a href="{{ site.baseurl }}{% post_url 2026-12-07-daily-reflection-sobriety %}">One Day at a Time</a>: GitHub Copilot porting Daily Reflection from .NET MAUI to Uno Platform, with the Uno Docs MCP as its source of truth. It took one long prompt, {{ log.steps }} steps, and three rounds of "Continue to iterate?".</p>
+
+<p>Copilot's export leaves out what its tools returned. Edits don't say which file they touched or what changed, and builds don't show their output. Everything it did save is here, in order, with the tool calls reworded to read more easily and the file paths shortened. The notes along the way are mine. The <a href="{{ raw }}">raw log</a> is on GitHub.</p>
+
+<div class="agent-log" id="agent-log">
+  <figure class="agent-log__map">
+    <figcaption>Every step the agent took, one square each. Pick a square to jump to it.
+      <span class="agent-log__key"><i data-kind="docs"></i>Docs MCP <i data-kind="read"></i>Reads <i data-kind="write"></i>Creates and edits <i data-kind="run"></i>Terminal</span>
+    </figcaption>
+    {% for turn in log.turns %}
+    <div class="agent-log__row">
+      <a class="agent-log__row-label" href="#turn-{{ turn.n }}">Turn {{ turn.n }} <span>{{ turn.steps }} steps</span></a>
+      <div class="agent-log__cells" aria-hidden="true">
+        {%- for block in turn.blocks -%}{%- for item in block.items -%}
+        <a href="#step-{{ item.n }}" tabindex="-1" data-kind="{{ block.kind }}" title="{{ item.verb }} {{ item.text | default: 'a file' | escape }}"></a>
+        {%- endfor -%}{%- endfor -%}
+      </div>
+    </div>
+    {% endfor %}
+    <p class="agent-log__readout" aria-hidden="true" hidden></p>
+  </figure>
+
+  <div class="agent-log__controls">
+    <div class="agent-log__filters" role="group" aria-label="Filter the log">
+      <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="docs" aria-pressed="false"><i data-kind="docs"></i>Docs MCP calls <span>{{ log.counts.docs }}</span></button>
+      <button type="button" data-filter="read" aria-pressed="false"><i data-kind="read"></i>Reads <span>{{ log.counts.read }}</span></button>
+      <button type="button" data-filter="write" aria-pressed="false"><i data-kind="write"></i>Creates and edits <span>{{ log.counts.write }}</span></button>
+      <button type="button" data-filter="run" aria-pressed="false"><i data-kind="run"></i>Terminal <span>{{ log.counts.run }}</span></button>
+      <button type="button" data-filter="say" aria-pressed="false">Narration <span>{{ log.counts.say }}</span></button>
+    </div>
+    <div class="agent-log__find">
+      <input type="search" id="agent-log-search" placeholder="Search the log, e.g. TabBar" aria-label="Search the log">
+      <button type="button" id="agent-log-toggle" aria-expanded="false">Expand all</button>
+    </div>
+    <p class="agent-log__status" role="status"></p>
+  </div>
+
+  {% for turn in log.turns %}
+  <section class="agent-log__turn">
+    <h2 id="turn-{{ turn.n }}">Turn {{ turn.n }}</h2>
+    {% if forloop.first %}
+    <details class="agent-log__prompt" data-block="prompt">
+      <summary>The prompt</summary>
+      <div class="agent-log__md">{{ turn.prompt | markdownify }}</div>
+    </details>
+    {% else %}
+    <div class="agent-log__prompt agent-log__prompt--short" data-block="prompt">{{ turn.prompt | escape }}</div>
+    {% endif %}
+    {% for block in turn.blocks %}
+      {% if block.kind == "say" %}
+    <div class="agent-log__say agent-log__md" data-block="say">{{ block.md | markdownify }}</div>
+      {% elsif block.kind == "note" %}
+    <p class="agent-log__note" data-block="note">{{ block.text | escape }}</p>
+      {% else %}
+        {%- assign size = block.items | size -%}
+        {%- if size > 3 %}
+    <details class="agent-log__steps" data-block="{{ block.kind }}" data-kind="{{ block.kind }}">
+      <summary>{% case block.kind %}{% when "docs" %}{{ size }} Docs MCP calls{% when "read" %}{{ size }} reads{% when "write" %}{{ size }} creates and edits{% else %}{{ size }} terminal steps{% endcase %}</summary>
+        {%- else %}
+    <div class="agent-log__steps" data-block="{{ block.kind }}" data-kind="{{ block.kind }}">
+        {%- endif %}
+      <ul>
+        {% for item in block.items %}
+        <li id="step-{{ item.n }}"><span class="agent-log__verb">{{ item.verb }}</span> {% if item.url %}<a href="{{ item.url }}">{{ item.text | escape }}</a>{% elsif item.text == "" %}a file{% elsif item.verb == "Searched the docs for" %}“{{ item.text | escape }}”{% elsif item.verb == "Checked" %}{{ item.text }}{% else %}<code>{{ item.text | escape }}</code>{% endif %}{% if item.detail %} <small>{{ item.detail | escape }}</small>{% endif %}</li>
+        {% endfor %}
+      </ul>
+        {%- if size > 3 %}
+    </details>
+        {%- else %}
+    </div>
+        {%- endif %}
+        {% for item in block.items %}{% for note in notes %}{% if note.after == item.n %}
+    <aside class="agent-log__aside" data-block="aside"><strong>Note from Steve</strong>{{ note.text | append: gap | markdownify }}</aside>
+        {% endif %}{% endfor %}{% endfor %}
+      {% endif %}
+    {% endfor %}
+    {% if forloop.last %}{% for note in notes %}{% if note.after == "end" %}
+    <aside class="agent-log__aside" data-block="aside"><strong>Note from Steve</strong>{{ note.text | append: gap | markdownify }}</aside>
+    {% endif %}{% endfor %}{% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<script src="{{ '/js/agent-log.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

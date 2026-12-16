@@ -332,3 +332,307 @@
 		margin-top: 0.75em;
 	}
 }
+
+/* Agent transcript page
+   ========================================================================== */
+
+/* daily-reflection-migration-log.html. The three step hues are checked against
+   $background-color for colour-blind separation in any pairing, which is as
+   many as can pass, so file reads stay neutral. */
+.agent-log {
+	--docs: #338ced;
+	--write: #e76624;
+	--run: #00a888;
+	--read: #{mix($background-color, $text-color, 55%)};
+
+	font-family: $sans-serif;
+
+	[hidden] {
+		display: none !important;
+	}
+
+	[data-kind="docs"] { --kind: var(--docs); }
+	[data-kind="write"] { --kind: var(--write); }
+	[data-kind="run"] { --kind: var(--run); }
+	[data-kind="read"] { --kind: var(--read); }
+
+	code {
+		overflow-wrap: anywhere;
+	}
+
+	i[data-kind] {
+		display: inline-block;
+		width: 0.75em;
+		height: 0.75em;
+		margin-right: 0.45em;
+		border-radius: 3px;
+		background-color: var(--kind);
+	}
+
+	/* Tables scroll sideways instead of splitting control names. */
+	table code {
+		overflow-wrap: normal;
+	}
+}
+
+.agent-log__map {
+	display: block;
+	margin: 2em 0 0.5em;
+
+	figcaption {
+		margin-bottom: 1em;
+	}
+}
+
+.agent-log__key {
+	display: block;
+	margin-top: 0.5em;
+	font-family: $sans-serif;
+	font-size: $type-size-6;
+
+	i:not(:first-child) {
+		margin-left: 0.9em;
+	}
+}
+
+.agent-log__row {
+	display: grid;
+	grid-template-columns: 6em 1fr;
+	gap: 0.75em;
+	margin-bottom: 0.9em;
+}
+
+.agent-log__row-label {
+	font-size: $type-size-6;
+	font-weight: bold;
+	line-height: 1.3;
+
+	span {
+		display: block;
+		color: mix($background-color, $text-color, 25%);
+		font-size: $type-size-7;
+		font-weight: normal;
+	}
+}
+
+/* Padding, not gap, spaces the squares so the whole grid is clickable. */
+.agent-log__cells {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+
+	a {
+		width: 16px;
+		height: 16px;
+		padding: 1px;
+
+		&::before {
+			content: "";
+			display: block;
+			height: 100%;
+			border-radius: 3px;
+			background-color: var(--kind);
+		}
+
+		&:hover::before {
+			box-shadow: 0 0 0 2px $text-color;
+		}
+
+		&.is-dim::before {
+			opacity: 0.2;
+		}
+	}
+}
+
+.page__content .agent-log__readout {
+	min-height: 1.5em;
+	margin: 0;
+	overflow: hidden;
+	font-family: $monospace;
+	font-size: $type-size-7;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Only useful once agent-log.js has loaded. */
+.agent-log__controls {
+	display: none;
+	padding: 0.75em 0;
+	border-bottom: 1px solid $border-color;
+	background-color: $background-color;
+
+	.is-ready & {
+		display: block;
+	}
+
+	button,
+	input {
+		margin: 0;
+		padding: 0.45em 0.8em;
+		border: 1px solid $border-color;
+		border-radius: 10px;
+		background-color: mix($text-color, $background-color, 4%);
+		color: $text-color;
+		font-family: $sans-serif;
+		font-size: $type-size-6;
+		line-height: 1.3;
+	}
+
+	button {
+		cursor: pointer;
+
+		&:hover {
+			border-color: $text-color;
+		}
+
+		&[aria-pressed="true"] {
+			border-color: $link-color;
+			box-shadow: inset 0 0 0 1px $link-color;
+		}
+
+		span {
+			color: mix($background-color, $text-color, 25%);
+			font-variant-numeric: tabular-nums;
+		}
+
+	}
+
+	input {
+		flex: 1 1 14em;
+		width: auto;
+	}
+}
+
+.agent-log__filters,
+.agent-log__find {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+}
+
+.agent-log__find {
+	margin-top: 0.5em;
+}
+
+.page__content .agent-log__status {
+	margin: 0.5em 0 0;
+	font-size: $type-size-6;
+
+	&:empty {
+		display: none;
+	}
+}
+
+.agent-log__md {
+	font-size: $type-size-5;
+
+	/* The transcript's own headings, kept below the page's turn headings. */
+	h3,
+	h4,
+	h5 {
+		margin: 1.25em 0 0.5em;
+		font-size: $type-size-5;
+	}
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}
+
+.agent-log__say {
+	margin: 1.25em 0 0.5em;
+}
+
+.agent-log__prompt {
+	margin: 1em 0;
+	padding: 0.75em 1em;
+	border-radius: 10px;
+	background-color: mix($link-color, $background-color, 14%);
+	font-size: $type-size-5;
+
+	> summary {
+		font-weight: bold;
+		cursor: pointer;
+	}
+
+	&[open] > summary {
+		margin-bottom: 0.75em;
+	}
+}
+
+/* Steve's commentary, set apart from anything the agent wrote. */
+.agent-log__aside {
+	margin: 1em 0 1.5em;
+	padding: 0.1em 0 0.1em 1em;
+	border-left: 3px solid $link-color;
+	font-size: $type-size-5;
+
+	> strong {
+		font-size: $type-size-6;
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.page__content .agent-log__note {
+	margin: 0.75em 0;
+	color: mix($background-color, $text-color, 25%);
+	font-size: $type-size-6;
+	font-style: italic;
+}
+
+.agent-log__steps {
+	margin: 0.5em 0;
+	padding: 0.5em 0.9em;
+	border: 1px solid $border-color;
+	border-radius: 10px;
+	background-color: mix($text-color, $background-color, 4%);
+	font-size: $type-size-6;
+
+	> summary {
+		cursor: pointer;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	> summary + ul {
+		margin-top: 0.5em;
+	}
+
+	li {
+		position: relative;
+		margin: 0;
+		padding: 0.2em 0.4em 0.2em 1.25em;
+		border-radius: 4px;
+		font-size: inherit;
+
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0.6em;
+			left: 0.1em;
+			width: 0.6em;
+			height: 0.6em;
+			border-radius: 2px;
+			background-color: var(--kind);
+		}
+
+		&.is-target {
+			background-color: mix($link-color, $background-color, 25%);
+		}
+	}
+
+	small {
+		color: mix($background-color, $text-color, 25%);
+	}
+}
