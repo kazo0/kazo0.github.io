@@ -1,0 +1,31 @@
+# Steve's notes on /daily-reflection/migration-log/. Each one shows right after
+# the group of steps containing `after` (the number in that step's #step-N link).
+# `after: end` puts it at the bottom of the page. Markdown works in `text`.
+
+- after: 99
+  text: >-
+    That's all 20 Docs MCP calls, and we're still in the first turn. My prompt said to query the docs
+    before *every* decision. From here on it works from what it already looked up.
+
+- after: 138
+  text: >-
+    "First, let me query the Uno docs." And then it doesn't. It goes straight to creating files.
+
+- after: 140
+  text: >-
+    Remember this one. The [gap analysis][gap] later found a race condition in `ShareService`.
+
+- after: 141
+  text: >-
+    At least it admits this is a stub. The desktop version was still one when the [gap analysis][gap] ran.
+    You could turn notifications on, the app would save your choice, and nothing would ever show up.
+
+- after: 230
+  text: >-
+    That was the tenth `dotnet build` of the log, and the one that went green on desktop, iOS, and Android.
+
+- after: end
+  text: >-
+    "The migration is complete!" The last to-do update says 4 of 12. My prompt also told it to run
+    and verify the app with the UnoApp MCP, and there isn't a single call to it in here. This is why
+    the second pass was a [gap analysis][gap].
