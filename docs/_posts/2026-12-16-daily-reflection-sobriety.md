@@ -109,24 +109,24 @@ I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot 
 
 So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a [gap analysis][gh-gap-analysis]. Version tracking that hadn't carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.
 
-
 <details class="transcript" markdown="1">
 <summary>A preview of the gap analysis for just one of the pages</summary>
 
 This section is a focused, file‑level diff between the **original Xamarin.Forms app** (`heads/DailyReflection.Xamarin/…`) and the **Uno port** (`heads/DailyReflection.Uno/…`). It supersedes the higher‑level §5/§8 by going through every page, service, manifest, and lifecycle hook concretely. Items are grouped by severity:
 
-* 🔴 **Functional gap** — a feature, behaviour or guarantee from the Xamarin app is missing or broken on the Uno port.
-* 🟠 **Behavioural drift** — the feature still works but behaves differently (different data, identifiers, wording, persistence, etc.).
-* 🟡 **Quality / parity issue** — code‑style, testability, or porting cleanliness gaps that don't break the user experience but should be closed.
+- 🔴 **Functional gap** — a feature, behaviour or guarantee from the Xamarin app is missing or broken on the Uno port.
+- 🟠 **Behavioural drift** — the feature still works but behaves differently (different data, identifiers, wording, persistence, etc.).
+- 🟡 **Quality / parity issue** — code‑style, testability, or porting cleanliness gaps that don't break the user experience but should be closed.
 
 ### 10.1 Daily Reflection page
 
 Reference files:
-* Xamarin: `Views/DailyReflectionView.xaml(.cs)`
-* Uno: `Views/DailyReflectionPage.xaml(.cs)`
+
+- Xamarin: `Views/DailyReflectionView.xaml(.cs)`
+- Uno: `Views/DailyReflectionPage.xaml(.cs)`
 
 | # | Severity | Gap | Detail |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 10.1.1 | 🔴 | **HTML inline emphasis is lost.** | The DB stores the *Reading* with `<i>…</i>` tags and the copyright string as `From the book <i>Daily Reflections</i><br>…`. Xamarin renders these via `Label TextType="Html"`. The Uno port pipes everything through `HtmlToTextConverter` (`StringExtensions.StripHtml`) and applies a single `FontStyle="Italic"` at the `TextBlock` level. So the *Title* and *Thought* fields lose any inline italics they may carry, the `<br>` in the copyright line collapses, and any future markup added to the DB will silently disappear. Closing the gap requires either a `RichTextBlock` with an inline parser or pre‑processing the DB strings into `Run`s. |
 | 10.1.2 | 🔴 | **Loading & empty/error logic is not equivalent.** | Xamarin combines `HasError` and `GetReflectionCommand.IsRunning` via `AllFalseMultiConverter` so that the content stack hides while the spinner shows. Uno's `ShowContent(bool, bool)` helper returns `Visible` only when both are false — fine — but the `ProgressRing` is layered *under* the StackPanel inside the same `Grid`, while in Xamarin the `ActivityIndicator` is the last child of the `Grid` (so it z‑orders on top). Net effect: on Uno the `ProgressRing` is partially hidden behind whatever content was previously rendered; on Xamarin it sits centred above. |
 | 10.1.3 | 🟠 | **The "first label" iOS workaround is gone.** | Xamarin places an empty `Label TextType="Html"` with `HeightRequest=0` as the first child on iOS only (commented "first element with TextType='Html' doesn't get rendered on first load for some reason"). Because Uno strips HTML entirely, the workaround is moot — but worth flagging in case a future Uno port re‑adds HTML rendering, the same iOS first‑load bug may resurface. |
@@ -268,7 +268,6 @@ Catch you in the next one :wave:
 [gh-daily-reflection-ports]: https://github.com/kazo0/DailyReflection-ports
 [gh-prompt]: https://github.com/kazo0/DailyReflection/blob/a6b8e56/prompt.md
 [gh-uno-pr]: https://github.com/kazo0/DailyReflection/pull/5
-[gh-picker-issue]: https://github.com/kazo0/DailyReflection/issues/78
 [app-store]: https://apps.apple.com/us/app/aa-daily-reflection/id1536494178
 [play-store]: https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection
 [uno-navigation-docs]: https://platform.uno/docs/articles/external/uno.extensions/doc/Learn/Navigation/NavigationOverview.html
@@ -276,13 +275,10 @@ Catch you in the next one :wave:
 [mvux-states-docs]: https://platform.uno/docs/articles/external/uno.extensions/doc/Reference/Reactive/state.html
 [native-aot-docs]: https://platform.uno/docs/articles/features/native-aot.html
 [seed-colors-docs]: https://platform.uno/docs/articles/external/uno.themes/doc/seed-colors.html?tabs=material
-[uno-24768]: https://github.com/unoplatform/uno/issues/24768
-[toolkit-1651]: https://github.com/unoplatform/uno.toolkit.ui/issues/1651
 [fastlane]: https://fastlane.tools/
 [uno-discord]: https://platform.uno/discord
 [daily-reflection]: https://kazo0.dev/daily-reflection/
 [xamarin-essentials-interfaces]: https://www.nuget.org/packages/Xamarin.Essentials.Interfaces/
-[app-store]: https://apps.apple.com/us/app/aa-daily-reflection/id1536494178
 [google-play]: https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection
 [gh-genlog]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md
 [gh-gap-analysis]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app
