@@ -7,6 +7,8 @@ header:
 tags: [personal, recovery, sobriety, daily-reflection, xamarin, maui, uno-platform, uno, mvux, agents, migration]
 ---
 
+## A Personal Note
+
 This one is going to be a little different.
 
 A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.
@@ -78,6 +80,7 @@ I didn't touch the original repo at first. Instead I set up a [second repository
 
 <figure>
     <a href="/assets/images/daily-reflection/pilot-architecture.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/pilot-architecture.png" alt="Diagram of the pilot monorepo: .NET MAUI, Uno Platform, and Avalonia heads on top of one stack of shared libraries (Presentation, Services, Data, Core), with the original Xamarin.Forms app off to the side as a git submodule"/></a>
+    <figcaption>Architecture of the pilot monorepo with multiple heads on top of shared libraries</figcaption>
 </figure>
 
 That repo was never meant to be the product. It was a pilot. Because the same view models drove both the MAUI and Uno heads, it turned into a really honest comparison, and the differences all lived in a thin layer:
@@ -104,7 +107,7 @@ The migration brief lives in the repo as [`prompt.md`][gh-prompt]. It's strict o
 
 Don't guess, look it up, and don't break the thing that already works. Remember, this was well before we had any sort of [Agent Skills]({% post_url 2026-02-23-agent-skills-intro %}) for Uno Platform or MAUI. We were still deep in the ancient era of prompt engineering.
 
-I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. You can [browse the full transcript]({{ '/daily-reflection/migration-log/' | relative_url }}) step by step (the raw [`genlog.md`][gh-genlog] is on GitHub too), and it's a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.
+I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the [Uno Docs MCP][uno-mcps-docs] as its source of truth. You can [browse the full transcript]({{ '/daily-reflection/migration-log/' | relative_url }}) step by step (the raw [`genlog.md`][gh-genlog] is on GitHub too), and it's a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.
 
 So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a [gap analysis][gh-gap-analysis]. Version tracking that hadn't carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.
 
@@ -164,6 +167,7 @@ That's the [seed color feature][seed-colors-docs] in Uno.Themes doing exactly wh
 
 <figure>
     <a href="/assets/images/daily-reflection/theme-light-dark.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/theme-light-dark.png" alt="The same reading in the Light and Dark themes side by side, with every color coming from the one seed"/></a>
+    <figcaption>The same reading in the Light and Dark themes side by side, with every color coming from the one seed</figcaption>
 </figure>
 
 **The shell is responsive.** The Xamarin app was phone-only, so desktop never needed an answer before. On narrow windows you get the bottom `TabBar`. From 700px up, you get a vertical rail on the left. Both bars live in the visual tree at the same time and the Toolkit's `Responsive` markup extension flips their visibility:
@@ -213,19 +217,21 @@ The short version for users is that everything carries over, and there's one new
 
 <figure>
     <a href="/assets/images/daily-reflection/new-screens.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/new-screens.png" alt="The rebuilt Daily Reflection app on iOS, showing the reading screen on the left and the secular reading on the right, with the Material bottom tab bar"/></a>
+    <figcaption>The rebuilt Daily Reflection app on iOS, showing the reading screen on the left and the secular reading on the right, with the Material bottom tab bar</figcaption>
 </figure>
 
 The new thing is Secular Readings. Flip a switch in Settings and the app reads from *Beyond Belief: Agnostic Musings for 12 Step Life* instead of Daily Reflections. That's the second screen above. There are also new date and time pickers, and an About link in Settings.
 
 <figure>
     <a href="/assets/images/daily-reflection/new-screens-sober-settings.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/new-screens-sober-settings.png" alt="The Sober Time tab counting years, months, and days from a sample sober date, and the Settings tab with the daily reminder, the Secular Readings switch, and the sober date"/></a>
+    <figcaption>The Sober Time tab counting years, months, and days from a sample sober date, and the Settings tab with the daily reminder, the Secular Readings switch, and the sober date</figcaption>
 </figure>
 
 {% include local-video.html src="/assets/images/daily-reflection/app-walkthrough.mp4" poster="/assets/images/daily-reflection/app-walkthrough-poster.png" class="width-half" caption="Version 4 on a Pixel: picking another day, turning on Secular Readings, then the Sober Time tab with a sample date." %}
 
 ## The First Round of Feedback
 
-Since the rebuild went out, nearly all of the feedback has been about one thing: the text is too small.
+Since the rebuild went out, nearly all of the feedback has been about one thing: [the text is too damn small][text-small-issue].
 
 And they're right. The Xamarin app used the iOS defaults, 17 for the body and 28 for the title. After the port, the reading was quietly using Material's 14 and 24. A rebuild is a good way to find out which defaults you'd been relying on without realizing it.
 
@@ -233,19 +239,18 @@ The fix is in 4.0.42, the next update after launch. The reading is sized from th
 
 <figure>
     <a href="/assets/images/daily-reflection/text-size.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/text-size.png" alt="The same reading at the Normal and Huge text sizes side by side"/></a>
+    <figcaption>The same reading at the Normal and Huge text sizes side by side</figcaption>
 </figure>
 
-{% include local-video.html src="/assets/images/daily-reflection/text-size.mp4" poster="/assets/images/daily-reflection/text-size-poster.png" class="width-half" caption="The new Text Size picker in Settings, switching the reading to Huge, then Large, then back to Normal." %}
+Lesson learned, don't anger the old timers and their bad eyesight.
 
 ## Conclusion
 
-Daily Reflection is a tiny app. It'll never top a chart and it was never supposed to. But it's my most cherished project. It came straight out of the practice that keeps me well, and it gave me something to do, a goal to work toward when everything else felt uncertain.
+Daily Reflection is a tiny app. It'll never top a chart and it was never supposed to. But it's my most cherished project. It came straight out of the practice that keeps me well, and it gave me something to do. A goal to work toward when everything else felt uncertain.
 
-If you're a developer sitting on an aging Xamarin app, I'd genuinely encourage you to try driving a migration with an agent and a docs MCP. It's a great way to learn where these tools shine and where they still need a human. And if you happen to need a daily reading and a day counter in your pocket, version 4 is live on both stores now.
+If you're feeling lost, or hopeless, or trapped, or scared, reach out. You can find me on the [Uno Discord][uno-discord]. You're not alone in it.
 
-If any of the recovery part of this resonated with you, my inbox and the [Uno Discord][uno-discord] are always open. You're not alone in it.
-
-One day at a time. Catch you in the next one :wave:
+Catch you in the next one :wave:
 
 [^uitest]: RIP
 [^fun]: Yes, DI is fun, shut up.
@@ -283,5 +288,6 @@ One day at a time. Catch you in the next one :wave:
 [google-play]: https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection
 [gh-genlog]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md
 [gh-gap-analysis]: https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app
+[text-small-issue]: https://github.com/kazo0/DailyReflection/issues/70
 
 {% include links.md %}
