@@ -1,4 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://kazo0.dev/previews/pr-31/feed.xml" rel="self" type="application/atom+xml" /><link href="https://kazo0.dev/previews/pr-31/" rel="alternate" type="text/html" /><updated>2026-12-16T02:03:41+00:00</updated><id>https://kazo0.dev/previews/pr-31/feed.xml</id><title type="html">dotnet new bald</title><subtitle>I&apos;m Steve Bilogan, a Senior Engineer and one of the core maintainers of the open-source Uno Platform project. When not at my computer, I&apos;m either watching the Montreal Canadiens lose or asleep on the couch with my wonderful wife, Michele, and our little monster, Penny.</subtitle><author><name>Steve Bilogan</name></author><entry><title type="html">One Day at a Time - Rebuilding Daily Reflection</title><link href="https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety.html" rel="alternate" type="text/html" title="One Day at a Time - Rebuilding Daily Reflection" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety</id><content type="html" xml:base="https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety.html"><![CDATA[<p>This one is going to be a little different.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://kazo0.dev/previews/pr-31/feed.xml" rel="self" type="application/atom+xml" /><link href="https://kazo0.dev/previews/pr-31/" rel="alternate" type="text/html" /><updated>2026-12-16T04:29:10+00:00</updated><id>https://kazo0.dev/previews/pr-31/feed.xml</id><title type="html">dotnet new bald</title><subtitle>I&apos;m Steve Bilogan, a Senior Engineer and one of the core maintainers of the open-source Uno Platform project. When not at my computer, I&apos;m either watching the Montreal Canadiens lose or asleep on the couch with my wonderful wife, Michele, and our little monster, Penny.</subtitle><author><name>Steve Bilogan</name></author><entry><title type="html">One Day at a Time - Rebuilding Daily Reflection</title><link href="https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety.html" rel="alternate" type="text/html" title="One Day at a Time - Rebuilding Daily Reflection" /><published>2026-12-07T00:00:00+00:00</published><updated>2026-12-07T00:00:00+00:00</updated><id>https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety</id><content type="html" xml:base="https://kazo0.dev/previews/pr-31/uno-general/2026/12/07/daily-reflection-sobriety.html"><![CDATA[<h2 id="a-personal-note">A Personal Note</h2>
+
+<p>This one is going to be a little different.</p>
 
 <p>A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.</p>
 
@@ -98,6 +100,7 @@
 
 <figure>
     <a href="/assets/images/daily-reflection/pilot-architecture.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/pilot-architecture.png" alt="Diagram of the pilot monorepo: .NET MAUI, Uno Platform, and Avalonia heads on top of one stack of shared libraries (Presentation, Services, Data, Core), with the original Xamarin.Forms app off to the side as a git submodule" /></a>
+    <figcaption>Architecture of the pilot monorepo with multiple heads on top of shared libraries</figcaption>
 </figure>
 
 <p>That repo was never meant to be the product. It was a pilot. Because the same view models drove both the MAUI and Uno heads, it turned into a really honest comparison, and the differences all lived in a thin layer:</p>
@@ -128,7 +131,7 @@
 
 <p>Don’t guess, look it up, and don’t break the thing that already works. Remember, this was well before we had any sort of <a href="/uno-general/2026/02/23/agent-skills-intro.html">Agent Skills</a> for Uno Platform or MAUI. We were still deep in the ancient era of prompt engineering.</p>
 
-<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. You can <a href="/previews/pr-31/daily-reflection/migration-log/">browse the full transcript</a> step by step (the raw <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md"><code class="language-plaintext highlighter-rouge">genlog.md</code></a> is on GitHub too), and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
+<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the <a href="https://platform.uno/docs/articles/features/using-the-uno-mcps.html">Uno Docs MCP</a> as its source of truth. You can <a href="/previews/pr-31/daily-reflection/migration-log/">browse the full transcript</a> step by step (the raw <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md"><code class="language-plaintext highlighter-rouge">genlog.md</code></a> is on GitHub too), and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
 
 <p>So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app">gap analysis</a>. Version tracking that hadn’t carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.</p>
 
@@ -256,6 +259,7 @@
 
 <figure>
     <a href="/assets/images/daily-reflection/theme-light-dark.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/theme-light-dark.png" alt="The same reading in the Light and Dark themes side by side, with every color coming from the one seed" /></a>
+    <figcaption>The same reading in the Light and Dark themes side by side, with every color coming from the one seed</figcaption>
 </figure>
 
 <p><strong>The shell is responsive.</strong> The Xamarin app was phone-only, so desktop never needed an answer before. On narrow windows you get the bottom <code class="language-plaintext highlighter-rouge">TabBar</code>. From 700px up, you get a vertical rail on the left. Both bars live in the visual tree at the same time and the Toolkit’s <code class="language-plaintext highlighter-rouge">Responsive</code> markup extension flips their visibility:</p>
@@ -321,12 +325,14 @@
 
 <figure>
     <a href="/assets/images/daily-reflection/new-screens.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/new-screens.png" alt="The rebuilt Daily Reflection app on iOS, showing the reading screen on the left and the secular reading on the right, with the Material bottom tab bar" /></a>
+    <figcaption>The rebuilt Daily Reflection app on iOS, showing the reading screen on the left and the secular reading on the right, with the Material bottom tab bar</figcaption>
 </figure>
 
 <p>The new thing is Secular Readings. Flip a switch in Settings and the app reads from <em>Beyond Belief: Agnostic Musings for 12 Step Life</em> instead of Daily Reflections. That’s the second screen above. There are also new date and time pickers, and an About link in Settings.</p>
 
 <figure>
     <a href="/assets/images/daily-reflection/new-screens-sober-settings.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/new-screens-sober-settings.png" alt="The Sober Time tab counting years, months, and days from a sample sober date, and the Settings tab with the daily reminder, the Secular Readings switch, and the sober date" /></a>
+    <figcaption>The Sober Time tab counting years, months, and days from a sample sober date, and the Settings tab with the daily reminder, the Secular Readings switch, and the sober date</figcaption>
 </figure>
 
 <figure class="video-figure width-half">
@@ -339,7 +345,7 @@
 
 <h2 id="the-first-round-of-feedback">The First Round of Feedback</h2>
 
-<p>Since the rebuild went out, nearly all of the feedback has been about one thing: the text is too small.</p>
+<p>Since the rebuild went out, nearly all of the feedback has been about one thing: <a href="https://github.com/kazo0/DailyReflection/issues/70">the text is too damn small</a>.</p>
 
 <p>And they’re right. The Xamarin app used the iOS defaults, 17 for the body and 28 for the title. After the port, the reading was quietly using Material’s 14 and 24. A rebuild is a good way to find out which defaults you’d been relying on without realizing it.</p>
 
@@ -347,25 +353,18 @@
 
 <figure>
     <a href="/assets/images/daily-reflection/text-size.png" class="image-popup"><img class="align-center" src="/assets/images/daily-reflection/text-size.png" alt="The same reading at the Normal and Huge text sizes side by side" /></a>
+    <figcaption>The same reading at the Normal and Huge text sizes side by side</figcaption>
 </figure>
 
-<figure class="video-figure width-half">
-  <video class="video-figure__video" autoplay="" muted="" loop="" controls="" playsinline="" preload="metadata" poster="/previews/pr-31/assets/images/daily-reflection/text-size-poster.png">
-    <source src="/previews/pr-31/assets/images/daily-reflection/text-size.mp4" type="video/mp4" />
-    Your browser doesn't support embedded video. <a href="/previews/pr-31/assets/images/daily-reflection/text-size.mp4">Download the clip</a> instead.
-  </video>
-  <figcaption>The new Text Size picker in Settings, switching the reading to Huge, then Large, then back to Normal.</figcaption>
-</figure>
+<p>Lesson learned, don’t anger the old timers and their bad eyesight.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>Daily Reflection is a tiny app. It’ll never top a chart and it was never supposed to. But it’s my most cherished project. It came straight out of the practice that keeps me well, and it gave me something to do, a goal to work toward when everything else felt uncertain.</p>
+<p>Daily Reflection is a tiny app. It’ll never top a chart and it was never supposed to. But it’s my most cherished project. It came straight out of the practice that keeps me well, and it gave me something to do. A goal to work toward when everything else felt uncertain.</p>
 
-<p>If you’re a developer sitting on an aging Xamarin app, I’d genuinely encourage you to try driving a migration with an agent and a docs MCP. It’s a great way to learn where these tools shine and where they still need a human. And if you happen to need a daily reading and a day counter in your pocket, version 4 is live on both stores now.</p>
+<p>If you’re feeling lost, or hopeless, or trapped, or scared, reach out. You can find me on the <a href="https://platform.uno/discord">Uno Discord</a>. You’re not alone in it.</p>
 
-<p>If any of the recovery part of this resonated with you, my inbox and the <a href="https://platform.uno/discord">Uno Discord</a> are always open. You’re not alone in it.</p>
-
-<p>One day at a time. Catch you in the next one :wave:</p>
+<p>Catch you in the next one :wave:</p>
 
 <h2 id="additional-resources">Additional Resources</h2>
 
@@ -391,7 +390,7 @@
       <p>This one is already changing. Uno Platform 7.0 ships a full port of WinUI’s <code class="language-plaintext highlighter-rouge">RichTextBlock</code>, and I will be updating the app soon to use it. <a href="#fnref:richtextblock" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
-</div>]]></content><author><name>Steve Bilogan</name></author><category term="uno-general" /><category term="personal" /><category term="recovery" /><category term="sobriety" /><category term="daily-reflection" /><category term="xamarin" /><category term="maui" /><category term="uno-platform" /><category term="uno" /><category term="mvux" /><category term="agents" /><category term="migration" /><summary type="html"><![CDATA[This one is going to be a little different.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://kazo0.dev/previews/pr-31/assets/images/profile.png" /><media:content medium="image" url="https://kazo0.dev/previews/pr-31/assets/images/profile.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Three Primitives for Building Agents in .NET</title><link href="https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives.html" rel="alternate" type="text/html" title="Three Primitives for Building Agents in .NET" /><published>2026-12-05T00:00:00+00:00</published><updated>2026-12-05T00:00:00+00:00</updated><id>https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives</id><content type="html" xml:base="https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives.html"><![CDATA[<p>I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind <a href="https://platform.uno/studio">Uno Platform Studio</a>, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.</p>
+</div>]]></content><author><name>Steve Bilogan</name></author><category term="uno-general" /><category term="personal" /><category term="recovery" /><category term="sobriety" /><category term="daily-reflection" /><category term="xamarin" /><category term="maui" /><category term="uno-platform" /><category term="uno" /><category term="mvux" /><category term="agents" /><category term="migration" /><summary type="html"><![CDATA[A Personal Note]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://kazo0.dev/previews/pr-31/assets/images/profile.png" /><media:content medium="image" url="https://kazo0.dev/previews/pr-31/assets/images/profile.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Three Primitives for Building Agents in .NET</title><link href="https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives.html" rel="alternate" type="text/html" title="Three Primitives for Building Agents in .NET" /><published>2026-12-05T00:00:00+00:00</published><updated>2026-12-05T00:00:00+00:00</updated><id>https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives</id><content type="html" xml:base="https://kazo0.dev/previews/pr-31/ai/2026/12/05/three-primitives.html"><![CDATA[<p>I’ve been working on a new talk recently and I’ve been lucky enough to be able to present its first iteration a couple of times these past few months. It’s a tour of the agent harness behind <a href="https://platform.uno/studio">Uno Platform Studio</a>, the agent that builds .NET apps and is itself .NET. It runs both in your browser and on your desktop. By “harness” I mean everything we add around the model: the code that turns a chat API into an agent that actually builds apps.</p>
 
 <p>Most of that talk is war stories. Workflow graphs, a router we designed and never shipped, and a skills system we built and then deleted. But none of it lands unless the room shares the same vocabulary first, so the talk opens with a short prelude on three primitives that everything else leans on. If you’re not a .NET developer: each concept transfers. The framework names are the only things that don’t.</p>
 
