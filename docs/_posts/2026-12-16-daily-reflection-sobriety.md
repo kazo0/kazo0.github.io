@@ -7,8 +7,6 @@ header:
 tags: [personal, recovery, sobriety, daily-reflection, xamarin, maui, uno-platform, uno, mvux, agents, migration]
 ---
 
-## A Personal Note
-
 This one is going to be a little different.
 
 A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life.
