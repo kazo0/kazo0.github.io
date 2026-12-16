@@ -93,7 +93,7 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1796614678">
+<link rel="stylesheet" href="/previews/pr-31/assets/css/main.css?v=1797386621">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 
@@ -318,7 +318,7 @@
       <span class="page__meta-readtime">
         <i class="far fa-clock" aria-hidden="true"></i>
         
-          19 minute read
+          16 minute read
         
       </span>
     
@@ -346,8 +346,6 @@
 <li><a href="#getting-it-to-the-stores">Getting It to the Stores</a></li>
 <li><a href="#whats-new-in-version-4">What’s New in Version 4</a></li>
 <li><a href="#the-first-round-of-feedback">The First Round of Feedback</a></li>
-<li><a href="#the-rough-edges">The Rough Edges</a></li>
-<li><a href="#what-recovery-taught-me-about-shipping-software">What Recovery Taught Me About Shipping Software</a></li>
 <li><a href="#conclusion">Conclusion</a></li>
 <li><a href="#additional-resources">Additional Resources</a></li>
 </ul>
@@ -384,7 +382,7 @@
     <figcaption><em>The original 2020 Daily Reflection app showing the reading screen and the sober-time screen on iOS</em></figcaption>
 </figure>
 
-<p>That’s the 2020 version above, and it’s the whole app. No accounts, no backend, no analytics, no tracking. The tagline on the store graphic is “Recovery, Unity, Service.” It’s the least commercial thing I’ve ever shipped and the one I’m most attached to. I figured if it helped me then it might help someone else in the rooms too.</p>
+<p>That’s the 2020 version above, and it’s the whole app. No accounts, no backend, no analytics, no tracking. It’s the least commercial thing I’ve ever shipped and the one I’m most attached to. I figured if it helped me then it might help someone else in the rooms too.</p>
 
 <h2 id="how-i-built-it-back-in-2020">How I Built It Back in 2020</h2>
 
@@ -464,9 +462,10 @@
 
 <ul>
   <li>
-<strong>Navigation.</strong> MAUI leans on Shell. Uno doesn’t have it, so the Uno head used Uno.Extensions navigation regions together with the Toolkit <code class="language-plaintext highlighter-rouge">TabBar</code>.</li>
+<strong>Navigation.</strong> MAUI leans on Shell. Uno doesn’t have it, so the Uno head used <a href="https://platform.uno/docs/articles/external/uno.extensions/doc/Learn/Navigation/NavigationOverview.html">Uno.Extensions Navigation</a> regions together with the Toolkit <a href="/toolkit-tuesday/2023/11/28/toolkit-tuesday-tabbar.html"><code class="language-plaintext highlighter-rouge">TabBar</code></a>.</li>
   <li>
-<strong>Rendering the readings.</strong> The reading text has a little HTML in it, italics and line breaks. MAUI renders that natively with <code class="language-plaintext highlighter-rouge">Label TextType="Html"</code>. Uno’s <code class="language-plaintext highlighter-rouge">TextBlock</code> doesn’t do HTML, so the Uno head parses the markup into <code class="language-plaintext highlighter-rouge">Run</code> and <code class="language-plaintext highlighter-rouge">LineBreak</code> inlines.</li>
+<strong>Rendering the readings.</strong> The reading text has a little HTML in it, italics and line breaks. MAUI renders that natively with <code class="language-plaintext highlighter-rouge">Label TextType="Html"</code>. Uno’s <code class="language-plaintext highlighter-rouge">TextBlock</code> doesn’t do HTML, so the Uno head parses the markup into <code class="language-plaintext highlighter-rouge">Run</code> and <code class="language-plaintext highlighter-rouge">LineBreak</code> inlines.<sup id="fnref:richtextblock" role="doc-noteref"><a href="#fn:richtextblock" class="footnote" rel="footnote">3</a></sup>
+</li>
 </ul>
 
 <p>What stayed exactly the same is the part I find most encouraging. The business logic didn’t care which UI framework sat on top of it. That’s the payoff for having drawn those layers cleanly back in 2020.</p>
@@ -490,7 +489,7 @@
 
 <p>Don’t guess, look it up, and don’t break the thing that already works. Remember, this was well before we had any sort of <a href="/uno-general/2026/02/23/agent-skills-intro.html">Agent Skills</a> for Uno Platform or MAUI. We were still deep in the ancient era of prompt engineering.</p>
 
-<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. The full transcript is committed as a <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md"><code class="language-plaintext highlighter-rouge">genlog.md</code></a>, and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
+<p>I ran the first pass, the mechanical MAUI to Uno migration, with GitHub Copilot driving and the Uno Docs MCP as its source of truth. You can <a href="/previews/pr-31/daily-reflection/migration-log/">browse the full transcript</a> step by step (the raw <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/heads/DailyReflection.Uno/genlog.md"><code class="language-plaintext highlighter-rouge">genlog.md</code></a> is on GitHub too), and it’s a fascinating read. That got me a compiling Uno app. But compiling is not the same as correct.</p>
 
 <p>So for the second pass I brought in Claude Code and gave it a different job: be adversarial. It read all three implementations and wrote a <a href="https://github.com/kazo0/DailyReflection-ports/blob/c2310615b824429d83fbf050e836516ba49397e9/docs/ANALYSIS.md#10-deep-gap-analysis--uno-port-vs-original-xamarinforms-app">gap analysis</a>. Version tracking that hadn’t carried over. HTML emphasis in the readings getting flattened. A share action with a race condition. The unglamorous drift a mechanical port always leaves behind.</p>
 
@@ -592,17 +591,15 @@
 
 </details>
 
-<p>In late July the Uno head moved into the original repo, and that was the real turning point. One pull request, 273 files, and the Xamarin heads were gone. It kept the original bundle ID, so the stores see the new app as an update to the old one instead of a brand new listing.</p>
-
-<p>I did have to write a rule for the agents along the way. The repo’s <code class="language-plaintext highlighter-rouge">AGENTS.md</code> now opens with a hard rule: never bypass branch protection with admin rights. Branch, pull request, green checks, and I do the merging. I wrote it after I pushed a workflow fix straight to <code class="language-plaintext highlighter-rouge">master</code> myself, because my account is allowed to. If I can trip over that loophole, an agent certainly can.</p>
+<p>In late July the Uno head moved into the original repo, and that was the real turning point. <a href="https://github.com/kazo0/DailyReflection/pull/5">One pull request</a>, 273 files, and the Xamarin heads were gone. It kept the original bundle ID, so the stores see the new app as an update to the old one instead of a brand new listing.</p>
 
 <h2 id="what-actually-shipped">What Actually Shipped</h2>
 
-<p>The final app is one multi-targeted Uno project. It builds for Android, iOS, desktop, and WebAssembly, all rendered with Skia. The shared libraries still don’t have a single platform <code class="language-plaintext highlighter-rouge">#if</code> in them, because everything platform-specific lives in the head.</p>
+<p>The final app is one multi-targeted Uno project. It builds for Android, iOS, desktop, and WebAssembly, all rendered with Skia.</p>
 
 <p>A few things changed along the way that I’m quite happy with.</p>
 
-<p><strong>MVUX replaced the MVVM Toolkit.</strong> The old view models are now <code class="language-plaintext highlighter-rouge">partial record</code> models exposing feeds and states. The Sober Time tab derives its years, months, and days from a single sober date feed, and NodaTime is still doing the date math underneath. Some things you just don’t rewrite.</p>
+<p><strong>MVUX replaced the MVVM Toolkit.</strong> The old view models are now <code class="language-plaintext highlighter-rouge">partial record</code> models exposing <a href="https://platform.uno/docs/articles/external/uno.extensions/doc/Reference/Reactive/feed.html">feeds</a> and <a href="https://platform.uno/docs/articles/external/uno.extensions/doc/Reference/Reactive/state.html">states</a>. The Sober Time tab derives its years, months, and days from a single sober date feed.</p>
 
 <p><strong>The color palette comes from a single seed.</strong> There’s no hand-written Light and Dark color file in this app. Uno Material generates the whole palette from the blue the Xamarin app used:</p>
 
@@ -623,7 +620,7 @@
 </pre></td>
 </tr></tbody></table></code></pre></div></div>
 
-<p>That’s the <a href="https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/material-getting-started.html#seed-color-customization">seed color feature</a> in Uno.Themes doing exactly what it promises. The generated roles sit at Material 3 tone levels, so the primary isn’t literally <code class="language-plaintext highlighter-rouge">#1976D2</code> anymore. If you need an exact value, you override that role.</p>
+<p>That’s the <a href="https://platform.uno/docs/articles/external/uno.themes/doc/seed-colors.html?tabs=material">seed color feature</a> in Uno.Themes doing exactly what it promises.</p>
 
 <figure>
     <a href="/previews/pr-31/assets/images/daily-reflection/theme-light-dark.png" class="image-popup"><img class="align-center" src="/previews/pr-31/assets/images/daily-reflection/theme-light-dark.png" alt="The same reading in the Light and Dark themes side by side, with every color coming from the one seed"></a>
@@ -658,7 +655,7 @@
 </pre></td>
 </tr></tbody></table></code></pre></div></div>
 
-<p>I tried <code class="language-plaintext highlighter-rouge">NavigationView</code> first, since it’s the obvious choice, and it fought the Material style. Two <code class="language-plaintext highlighter-rouge">TabBar</code>s sharing one navigation region won.</p>
+<p>A <code class="language-plaintext highlighter-rouge">NavigationView</code> would work here as well, but I built the <code class="language-plaintext highlighter-rouge">TabBar</code> so I’m gonna use it :)</p>
 
 <figure class="video-figure">
   <video class="video-figure__video" autoplay="" muted="" loop="" controls="" playsinline="" preload="metadata" poster="/previews/pr-31/assets/images/daily-reflection/responsive-shell-poster.png">
@@ -673,7 +670,7 @@
     <figcaption>The same app as a WebAssembly build in the browser, wide enough to get the side rail.</figcaption>
 </figure>
 
-<p><strong>Your sober date survives the upgrade.</strong> This is the one I care about most. On the first launch after updating, the app imports your sober date, notification time, and display preference from the old Xamarin app’s storage. The first version of that import was gated on a version number, and the old check parsed <code class="language-plaintext highlighter-rouge">4.0.N</code> as zero. So it would have quietly never run. It now keys off a flag that only gets set after the import succeeds, and there are tests using the exact version strings the app actually ships.</p>
+<p><strong>Your sober date survives the upgrade.</strong> This is the one I care about most. On the first launch after updating, the app imports your sober date, notification time, and display preference from the old Xamarin app’s storage.</p>
 
 <h2 id="getting-it-to-the-stores">Getting It to the Stores</h2>
 
@@ -717,7 +714,7 @@
 
 <p>And they’re right. The Xamarin app used the iOS defaults, 17 for the body and 28 for the title. After the port, the reading was quietly using Material’s 14 and 24. A rebuild is a good way to find out which defaults you’d been relying on without realizing it.</p>
 
-<p>The fix is in 4.0.42, the next update after launch. The reading is sized from the old Xamarin numbers again, and Settings has a new Text Size picker: Normal, Large, Extra Large, and Huge. It scales the reading and the Sober Time tab, and your device’s own text size setting still applies on top. Under the hood it’s one <code class="language-plaintext highlighter-rouge">TextScale</code> feed on the model that the XAML multiplies into each of the old base sizes with a tiny converter.</p>
+<p>The fix is in 4.0.42, the next update after launch. The reading is sized from the old Xamarin numbers again, and Settings has a new Text Size picker: Normal, Large, Extra Large, and Huge. It scales the reading and the Sober Time tab, and your device’s own text size setting still applies on top.</p>
 
 <figure>
     <a href="/previews/pr-31/assets/images/daily-reflection/text-size.png" class="image-popup"><img class="align-center" src="/previews/pr-31/assets/images/daily-reflection/text-size.png" alt="The same reading at the Normal and Huge text sizes side by side"></a>
@@ -731,47 +728,9 @@
   <figcaption>The new Text Size picker in Settings, switching the reading to Huge, then Large, then back to Normal.</figcaption>
 </figure>
 
-<figure>
-    <a href="/previews/pr-31/assets/images/daily-reflection/tab-labels.png" class="image-popup"><img class="align-center" src="/previews/pr-31/assets/images/daily-reflection/tab-labels.png" alt="The reading at the largest iOS accessibility text size, with the Reflection, Sober Time, and Settings tab labels still clear of each other"></a>
-</figure>
-
-<p>The same release also fixes tab labels running into each other at the biggest accessibility sizes, and italics rendering upright on the Skia heads. The Roboto package the SDK was pinning had no italic faces.</p>
-
-<h2 id="the-rough-edges">The Rough Edges</h2>
-
-<p>I want to be honest about what isn’t finished, because nobody wins by me pretending otherwise.</p>
-
-<ul>
-  <li>On Skia desktop, content that changes while its tab is hidden can show stale rendering after you switch back. I tried several workarounds and none of them worked. It’s tracked in <a href="https://github.com/unoplatform/uno/issues/24768">an Uno issue</a>.</li>
-  <li>On Android 16 and up, the Toolkit <code class="language-plaintext highlighter-rouge">NavigationBar</code> stops the Back button from ever leaving the app, because Uno ignores <code class="language-plaintext highlighter-rouge">Handled</code> while anything subscribes to <code class="language-plaintext highlighter-rouge">BackRequested</code>. A callback in <code class="language-plaintext highlighter-rouge">MainActivity</code> works around it until <a href="https://github.com/unoplatform/uno.toolkit.ui/issues/1651">the Toolkit issue</a> is fixed. I wrote <a href="/uno-tidbit/2024/03/28/tidbit-back-button.html">a tidbit</a> on the system back button if you want the background.</li>
-  <li>Android Native AOT is still flagged experimental by the .NET for Android SDK. Uno documents it and ships it, and the pipeline has a switch to fall back if I ever need to.</li>
-  <li>Desktop notifications aren’t supported on macOS and Linux, and the desktop zips are unsigned. The macOS build isn’t notarized.</li>
-  <li>The date picker can be too quick for its own good. Tap a year in the sober date picker and press OK before it finishes scrolling to it, and the date doesn’t update. It’s <a href="https://github.com/kazo0/DailyReflection/issues/78">open on the repo</a> against 4.0.42.</li>
-</ul>
-
-<figure class="video-figure">
-  <video class="video-figure__video" autoplay="" muted="" loop="" controls="" playsinline="" preload="metadata" poster="/previews/pr-31/assets/images/daily-reflection/skia-stale-render-poster.png">
-    <source src="/previews/pr-31/assets/images/daily-reflection/skia-stale-render.mp4" type="video/mp4"></source>
-    Your browser doesn't support embedded video. <a href="/previews/pr-31/assets/images/daily-reflection/skia-stale-render.mp4">Download the clip</a> instead.
-  </video>
-  <figcaption>The 4.0.39 macOS build: Secular Readings goes off while the Reflection tab is hidden, the shorter reading comes back with overlapping lines and one missing, and a small window resize snaps it back.</figcaption>
-</figure>
-
-<p>The MAUI and Avalonia heads stayed in the pilot repo. They did their job, which was to teach me something.</p>
-
-<h2 id="what-recovery-taught-me-about-shipping-software">What Recovery Taught Me About Shipping Software</h2>
-
-<p>I said at the top that the two are tangled together, so let me close there.</p>
-
-<p>One day at a time is not a low bar. It’s an admission that the only unit of progress you actually control is today’s. You can’t ship the whole rebuild today, but you can migrate one screen, close one gap, get one more test green. String enough of those together and you look up and the thing is real.</p>
-
-<p>The first Uno build was ugly: flattened text, missing features, a race condition. The old me, in code and out of it, would have either called it done because it compiled or thrown the whole thing out because it wasn’t perfect. Recovery taught me the version in between. It’s allowed to be ugly, and you’re allowed to keep working it. Write the gaps down honestly, then close them one at a time.</p>
-
-<p>And I didn’t rebuild this alone. A few years ago I’d have insisted on doing every line by hand out of stubbornness. Handing the grunt work to the agents and the Uno docs while keeping the decisions for myself is a version of asking for help I can actually stomach, and it’s one I had to learn as a person long before I learned it in a codebase.</p>
-
 <h2 id="conclusion">Conclusion</h2>
 
-<p>Daily Reflection is a tiny app. It’ll never top a chart and it was never supposed to. But it’s the truest thing I’ve built, because it came straight out of the practice that keeps me well, and rebuilding it has quietly become its own kind of practice.</p>
+<p>Daily Reflection is a tiny app. It’ll never top a chart and it was never supposed to. But it’s my most cherished project. It came straight out of the practice that keeps me well, and it gave me something to do, a goal to work toward when everything else felt uncertain.</p>
 
 <p>If you’re a developer sitting on an aging Xamarin app, I’d genuinely encourage you to try driving a migration with an agent and a docs MCP. It’s a great way to learn where these tools shine and where they still need a human. And if you happen to need a daily reading and a day counter in your pocket, version 4 is live on both stores now.</p>
 
@@ -784,10 +743,11 @@
 <ul>
   <li><a href="https://github.com/kazo0/DailyReflection">Daily Reflection on GitHub</a></li>
   <li><a href="https://github.com/kazo0/DailyReflection-ports">The pilot repo (MAUI, Uno, Avalonia)</a></li>
+  <li><a href="/previews/pr-31/daily-reflection/migration-log/">Watching Copilot Port My App</a></li>
   <li><a href="https://apps.apple.com/us/app/aa-daily-reflection/id1536494178">AA Daily Reflection on the App Store</a></li>
   <li><a href="https://play.google.com/store/apps/details?id=com.kazo0.dailyreflection">Daily Reflection on Google Play</a></li>
   <li><a href="https://platform.uno/docs/articles/features/native-aot.html">Uno Platform Native AOT</a></li>
-  <li><a href="https://platform.uno/docs/articles/external/uno.toolkit.ui/doc/material-getting-started.html#seed-color-customization">Seed Color Customization</a></li>
+  <li><a href="https://platform.uno/docs/articles/external/uno.themes/doc/seed-colors.html?tabs=material">Seed Color Customization</a></li>
 </ul>
 
 <div class="footnotes" role="doc-endnotes">
@@ -797,6 +757,9 @@
     </li>
     <li id="fn:uitest" role="doc-endnote">
       <p>RIP <a href="#fnref:uitest" class="reversefootnote" role="doc-backlink">↩</a></p>
+    </li>
+    <li id="fn:richtextblock" role="doc-endnote">
+      <p>This one is already changing. Uno Platform 7.0 ships a full port of WinUI’s <code class="language-plaintext highlighter-rouge">RichTextBlock</code>, and I will be updating the app soon to use it. <a href="#fnref:richtextblock" class="reversefootnote" role="doc-backlink">↩</a></p>
     </li>
   </ol>
 </div>
