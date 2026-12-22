@@ -196,4 +196,10 @@ var store = [{
         "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
         "url": "/previews/pr-53/uno-general/2026/12/07/late-tools.html",
         "teaser": "/previews/pr-53/assets/images/late-tools/hero.png"
+      },{
+        "title": "One Day at a Time - Rebuilding Daily Reflection",
+        "excerpt":"This one is going to be a little different. A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life. Most of my 20’s were spent in a very...","categories": ["uno-general"],
+        "tags": ["personal","recovery","sobriety","daily-reflection","xamarin","maui","uno-platform","uno","mvux","agents","migration"],
+        "url": "/previews/pr-53/uno-general/2026/12/16/daily-reflection-sobriety.html",
+        "teaser": "/previews/pr-53/assets/images/daily-reflection/hero.png"
       }]
