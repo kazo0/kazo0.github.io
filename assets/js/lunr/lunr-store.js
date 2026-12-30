@@ -196,4 +196,10 @@ var store = [{
         "tags": ["personal","recovery","sobriety","daily-reflection","xamarin","maui","uno-platform","uno","mvux","agents","migration"],
         "url": "/uno-general/2026/12/16/daily-reflection-sobriety.html",
         "teaser": "/assets/images/daily-reflection/hero.png"
+      },{
+        "title": "Dynamic Tools for Agents in .NET",
+        "excerpt":"In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way: Which is exactly one of the mistakes that bit us in the ass at...","categories": ["ai"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
+        "url": "/ai/2026/12/29/late-tools.html",
+        "teaser": "/assets/images/late-tools/hero.png"
       }]
