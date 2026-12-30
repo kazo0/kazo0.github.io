@@ -1,5 +1,5 @@
 ---
-title: "The Tools That Arrive Late"
+title: "Dynamic Tools for Agents in .NET"
 category: ai
 header:
   teaser: /assets/images/late-tools/hero.png
