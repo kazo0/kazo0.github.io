@@ -137,7 +137,7 @@ That's why so many decisions in our harness look the way they do:
 
 - **Stable instructions.** No timestamps or per-request values at the top of the system prompt. Anything dynamic goes at the end.
 - **Byte-stable catalogues.** If you inject a list of anything into the prompt, it gets generated in the same order every time.
-- **Tool-list identity.** Same tools, same descriptions, same order, on every request. Adding a tool mid-conversation re-pays the whole conversation. Which is exactly one of the mistakes that bit us in the ass at one point.
+- **Tool-list identity.** Same tools, same descriptions, same order, on every request. Adding a tool mid-conversation re-pays the whole conversation.[^lesson]
 - **Append-only history.** Rewriting an old message, even just to "clean it up," throws away the cache for everything after it.
 
 You can see it for yourself. The response tells you how much of each request came out of the cache, through `UsageDetails.CachedInputTokenCount`. A tiny piece of middleware shows it on every round trip:
@@ -184,6 +184,8 @@ Now change one character at the top of your system prompt between turns and watc
 So that's the prelude to building an agent harness! Everything else in the talk (the workflow graphs, the router that never shipped, the skills system we deleted, the never-ending saga that is context engineering) is what happened next. If you'd like those war stories written up too, let me know!
 
 Catch you in the next one :wave:
+
+[^lesson]: Which is exactly one of the mistakes that bit us in the ass at one point.
 
 [meai-docs]: https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai
 [ichatclient-docs]: https://learn.microsoft.com/dotnet/ai/ichatclient

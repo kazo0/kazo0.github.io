@@ -1,15 +1,17 @@
 ---
 title: "The Tools That Arrive Late"
-category: uno-general
+category: ai
 header:
   teaser: /assets/images/late-tools/hero.png
   og_image: /assets/images/late-tools/hero.png
 tags: [agents, ai, dotnet, microsoft-extensions-ai, prompt-caching, tools, uno-platform, uno, unoplatform]
 ---
 
-In my [three primitives post]({% post_url 2026-12-05-three-primitives %}), there's one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. "Which is exactly one of the mistakes that bit us in the ass at one point."
+In my [three primitives post]({% post_url 2026-12-05-three-primitives %}), I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something [I mentioned]({% post_url 2026-12-05-three-primitives %}#fn:lesson) that we learned the hard way:
 
-I figured that one deserved its own story. This is the first of the war stories from the talk, and it's a good one, because we made the mistake, wrote it down as a law of nature, and moved on.
+> Which is exactly one of the mistakes that bit us in the ass at one point.
+
+I figured that one deserved its own story. This is the first of the war stories from the talk, and it's a good one.
 
 ## The Order That Matters
 
@@ -23,17 +25,17 @@ I also said providers differ in the details, and for this story one detail is ev
 
 Hold on to that. It's the whole story.
 
-## The Tools We Didn't Know About
+## The Cost of Loading Tools Mid-Conversation
 
-[Uno Platform Studio][unoplatform-studio] previews the app it's generating while it works. And the running app can publish tools of its own. Today those come from [Hot Design][hot-design]: switch the preview's theme, change the form factor, take a screenshot of a page, that kind of thing.
+[Uno Platform Studio][unoplatform-studio] previews the app it's generating while it works. And the running app can publish tools of its own. Today those come from [Hot Design][hot-design]: switch the preview's theme, change the form factor, retrieve an image of a [Hot Design Preview][hot-design-previews], that kind of thing.
 
 The catch is when those tools exist. They only show up once there's an app running. They change when the app reloads, and they vanish when it closes. So they appear somewhere in the middle of a generation, long after the conversation started.
 
-The obvious move is to add them to the tool list when they show up. So that's what we did. (Our very first attempt didn't even reach the model, but that's a story for another day.)
+The obvious move is to add them to the tool list when they show up. So that's what we did.
 
 We weren't completely naive about it. We knew the tool list was part of the cache key, so we sorted the app's tools to the END of the list. The thinking was that the built-in tools at the front would stay byte-identical and stay cached, and only the new bit at the end would cost anything.
 
-There was still a cost when the app's tools showed up, and we knew it. So we wrote it down in our design record as "accepted, inherent to a dynamic tool surface."
+We knew adding those tools mid-conversation would cost us something. We just didn't realize how much. In our design record, we marked that cost as "accepted, inherent to a dynamic tool surface."
 
 Inherent. Nothing to be done. Very official.
 
@@ -91,6 +93,8 @@ The nice part is where the list of app tools ends up. It comes back as a tool re
     <a href="/assets/images/late-tools/list-call-pair.png" class="image-popup"><img class="align-center" src="/assets/images/late-tools/list-call-pair.png" alt="The same request layout with two fixed tools, list and call, inside the tool block from the very first request, before any app is running. When the app starts, the agent calls list and the listing comes back as a tool result at the end of the messages, processed fresh while everything before it stays cached. On the next request the agent calls an app tool through call, and only that call and its result are new. The tool block is the same on every request, so it has one hash."/></a>
     <figcaption><em>The app's tools arrive as a tool result, at the end of the conversation. The tool block never changes.</em></figcaption>
 </figure>
+
+I have to admit, this approach is heavily inspired by the [Tool search tool][tool-search] for Claude.
 
 A few details made this work in practice:
 
@@ -160,20 +164,18 @@ That showed up in the very first live run. The model sent a number where the scr
 
 Second, every listing spends a couple of thousand tokens of conversation. Our own estimate is that the pair comes out ahead as long as the agent lists the app's tools only a few times per run. That's an estimate, though, not a measurement.
 
-And to be honest about the numbers: the evidence we have after the change is stability, not savings. One traced run made 74 requests on a single tool-list hash across two app reloads. That run happened to call no app tools at all (other runs did), so it proves the list stays put, not that the tools get used. Those runs were also all made before the final version of the change landed. We don't have a clean before-and-after cost number, so I'm not going to make one up.
-
 This also only covers the previewed app's tools. Our built-in tools are still ordinary entries in the list, because they're there from the very first request anyway.
 
 ## Conclusion
 
-The part that still gets me is how confidently we wrote down "inherent." One trace later, it wasn't. If you've got something in your own records that says a cost is just the price of doing business, it might be worth putting a trace on it.
-
-And if your agent has tools that can show up mid-conversation, keep them out of your tool list. Give the model a fixed way to ask for them instead, and put a hash on that list so you find out the moment it changes.
+If your agent has tools that can show up mid-conversation, keep them out of your tool list. Give the model a fixed way to ask for them instead, and put a hash on that list so you find out the moment it changes.
 
 Catch you in the next one :wave:
 
 [anthropic-caching]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
 [unoplatform-studio]: https://platform.uno/studio
 [hot-design]: https://platform.uno/hot-design/
+[hot-design-previews]: https://platform.uno/docs/articles/studio/Hot%20Design/hot-design-previews.html
+[tool-search]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool
 
 {% include links.md %}
