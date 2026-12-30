@@ -191,15 +191,15 @@ var store = [{
         "url": "/previews/pr-53/ai/2026/12/05/three-primitives.html",
         "teaser": "/previews/pr-53/assets/images/three-primitives/hero.png"
       },{
-        "title": "The Tools That Arrive Late",
-        "excerpt":"In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.” I figured that...","categories": ["uno-general"],
-        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
-        "url": "/previews/pr-53/uno-general/2026/12/07/late-tools.html",
-        "teaser": "/previews/pr-53/assets/images/late-tools/hero.png"
-      },{
         "title": "One Day at a Time - Rebuilding Daily Reflection",
         "excerpt":"This one is going to be a little different. A little tidbit about myself: I am an alcoholic and addict! Thankfully, I have been clean and sober for several years now, and recovery has become a central part of my life. Most of my 20’s were spent in a very...","categories": ["uno-general"],
         "tags": ["personal","recovery","sobriety","daily-reflection","xamarin","maui","uno-platform","uno","mvux","agents","migration"],
         "url": "/previews/pr-53/uno-general/2026/12/16/daily-reflection-sobriety.html",
         "teaser": "/previews/pr-53/assets/images/daily-reflection/hero.png"
+      },{
+        "title": "The Tools That Arrive Late",
+        "excerpt":"In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way: Which is exactly one of the mistakes that bit us in the ass at...","categories": ["ai"],
+        "tags": ["agents","ai","dotnet","microsoft-extensions-ai","prompt-caching","tools","uno-platform","uno","unoplatform"],
+        "url": "/previews/pr-53/ai/2026/12/29/late-tools.html",
+        "teaser": "/previews/pr-53/assets/images/late-tools/hero.png"
       }]

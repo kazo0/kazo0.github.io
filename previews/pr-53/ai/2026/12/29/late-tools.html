@@ -16,7 +16,7 @@
 
 
 <!-- begin _includes/seo.html --><title>The Tools That Arrive Late - dotnet new bald</title>
-<meta name="description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+<meta name="description" content="In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way:">
 
 
   <meta name="author" content="Steve Bilogan">
@@ -29,10 +29,10 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="dotnet new bald">
 <meta property="og:title" content="The Tools That Arrive Late">
-<meta property="og:url" content="https://kazo0.dev/previews/pr-53/uno-general/2026/12/07/late-tools.html">
+<meta property="og:url" content="https://kazo0.dev/previews/pr-53/ai/2026/12/29/late-tools.html">
 
 
-  <meta property="og:description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
+  <meta property="og:description" content="In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way:">
 
 
 
@@ -43,8 +43,8 @@
 
   <meta name="twitter:site" content="@BiloganSteve">
   <meta name="twitter:title" content="The Tools That Arrive Late">
-  <meta name="twitter:description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
-  <meta name="twitter:url" content="https://kazo0.dev/previews/pr-53/uno-general/2026/12/07/late-tools.html">
+  <meta name="twitter:description" content="In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way:">
+  <meta name="twitter:url" content="https://kazo0.dev/previews/pr-53/ai/2026/12/29/late-tools.html">
 
   
     <meta name="twitter:card" content="summary_large_image">
@@ -58,14 +58,14 @@
 
 
 
-  <meta property="article:published_time" content="2026-12-07T00:00:00+00:00">
+  <meta property="article:published_time" content="2026-12-29T00:00:00+00:00">
 
 
 
 
 
 
-<link rel="canonical" href="https://kazo0.dev/previews/pr-53/uno-general/2026/12/07/late-tools.html">
+<link rel="canonical" href="https://kazo0.dev/previews/pr-53/ai/2026/12/29/late-tools.html">
 
 
 
@@ -93,7 +93,7 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="/previews/pr-53/assets/css/main.css?v=1797948694">
+<link rel="stylesheet" href="/previews/pr-53/assets/css/main.css?v=1798595649">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
 
@@ -285,15 +285,15 @@
 
   <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content="The Tools That Arrive Late">
-    <meta itemprop="description" content="In my three primitives post, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”">
-    <meta itemprop="datePublished" content="2026-12-07T00:00:00+00:00">
+    <meta itemprop="description" content="In my three primitives post, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something I mentioned that we learned the hard way:">
+    <meta itemprop="datePublished" content="2026-12-29T00:00:00+00:00">
     
 
     <div class="page__inner-wrap">
       
         <header>
           <h1 id="page-title" class="page__title p-name" itemprop="headline">
-            <a href="https://kazo0.dev/previews/pr-53/uno-general/2026/12/07/late-tools.html" class="u-url" itemprop="url">The Tools That Arrive Late
+            <a href="https://kazo0.dev/previews/pr-53/ai/2026/12/29/late-tools.html" class="u-url" itemprop="url">The Tools That Arrive Late
 </a>
           </h1>
           
@@ -305,7 +305,7 @@
       <span class="page__meta-date">
         <i class="far fa-calendar-alt" aria-hidden="true"></i>
         
-        <time datetime="2026-12-07T00:00:00+00:00">December 7, 2026</time>
+        <time datetime="2026-12-29T00:00:00+00:00">December 29, 2026</time>
       </span>
     
 
@@ -318,7 +318,7 @@
       <span class="page__meta-readtime">
         <i class="far fa-clock" aria-hidden="true"></i>
         
-          8 minute read
+          7 minute read
         
       </span>
     
@@ -336,7 +336,7 @@
 <i class="fas fa-file-alt"></i> On this page</h4></header>
               <ul class="toc__menu">
 <li><a href="#the-order-that-matters">The Order That Matters</a></li>
-<li><a href="#the-tools-we-didnt-know-about">The Tools We Didn’t Know About</a></li>
+<li><a href="#the-cost-of-loading-tools-mid-conversation">The Cost of Loading Tools Mid-Conversation</a></li>
 <li><a href="#the-trace">The Trace</a></li>
 <li><a href="#the-fix-stop-changing-the-list">The Fix: Stop Changing the List</a></li>
 <li><a href="#the-guard">The Guard</a></li>
@@ -347,9 +347,13 @@
           </aside>
         
         <img alt="Hero Image" src="/previews/pr-53/assets/images/late-tools/hero.png" class="hero-image">
-        <p>In my <a href="/ai/2026/12/05/three-primitives.html">three primitives post</a>, there’s one throwaway line in the prompt caching section: keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. “Which is exactly one of the mistakes that bit us in the ass at one point.”</p>
+        <p>In my <a href="/ai/2026/12/05/three-primitives.html">three primitives post</a>, I wrote that you should keep the tool list identical on every request, because adding a tool mid-conversation re-pays the whole conversation. Something <a href="/ai/2026/12/05/three-primitives.html#fn:lesson">I mentioned</a> that we learned the hard way:</p>
 
-<p>I figured that one deserved its own story. This is the first of the war stories from the talk, and it’s a good one, because we made the mistake, wrote it down as a law of nature, and moved on.</p>
+<blockquote>
+  <p>Which is exactly one of the mistakes that bit us in the ass at one point.</p>
+</blockquote>
+
+<p>I figured that one deserved its own story. This is the first of the war stories from the talk, and it’s a good one.</p>
 
 <h2 id="the-order-that-matters">The Order That Matters</h2>
 
@@ -368,17 +372,17 @@
 
 <p>Hold on to that. It’s the whole story.</p>
 
-<h2 id="the-tools-we-didnt-know-about">The Tools We Didn’t Know About</h2>
+<h2 id="the-cost-of-loading-tools-mid-conversation">The Cost of Loading Tools Mid-Conversation</h2>
 
-<p><a href="https://platform.uno/studio">Uno Platform Studio</a> previews the app it’s generating while it works. And the running app can publish tools of its own. Today those come from <a href="https://platform.uno/hot-design/">Hot Design</a>: switch the preview’s theme, change the form factor, take a screenshot of a page, that kind of thing.</p>
+<p><a href="https://platform.uno/studio">Uno Platform Studio</a> previews the app it’s generating while it works. And the running app can publish tools of its own. Today those come from <a href="https://platform.uno/hot-design/">Hot Design</a>: switch the preview’s theme, change the form factor, retrieve an image of a <a href="https://platform.uno/docs/articles/studio/Hot%20Design/hot-design-previews.html">Hot Design Preview</a>, that kind of thing.</p>
 
 <p>The catch is when those tools exist. They only show up once there’s an app running. They change when the app reloads, and they vanish when it closes. So they appear somewhere in the middle of a generation, long after the conversation started.</p>
 
-<p>The obvious move is to add them to the tool list when they show up. So that’s what we did. (Our very first attempt didn’t even reach the model, but that’s a story for another day.)</p>
+<p>The obvious move is to add them to the tool list when they show up. So that’s what we did.</p>
 
 <p>We weren’t completely naive about it. We knew the tool list was part of the cache key, so we sorted the app’s tools to the END of the list. The thinking was that the built-in tools at the front would stay byte-identical and stay cached, and only the new bit at the end would cost anything.</p>
 
-<p>There was still a cost when the app’s tools showed up, and we knew it. So we wrote it down in our design record as “accepted, inherent to a dynamic tool surface.”</p>
+<p>We knew adding those tools mid-conversation would cost us something. We just didn’t realize how much. In our design record, we marked that cost as “accepted, inherent to a dynamic tool surface.”</p>
 
 <p>Inherent. Nothing to be done. Very official.</p>
 
@@ -453,6 +457,8 @@
     <a href="/previews/pr-53/assets/images/late-tools/list-call-pair.png" class="image-popup"><img class="align-center" src="/previews/pr-53/assets/images/late-tools/list-call-pair.png" alt="The same request layout with two fixed tools, list and call, inside the tool block from the very first request, before any app is running. When the app starts, the agent calls list and the listing comes back as a tool result at the end of the messages, processed fresh while everything before it stays cached. On the next request the agent calls an app tool through call, and only that call and its result are new. The tool block is the same on every request, so it has one hash."></a>
     <figcaption><em>The app's tools arrive as a tool result, at the end of the conversation. The tool block never changes.</em></figcaption>
 </figure>
+
+<p>I have to admit, this approach is heavily inspired by the <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Tool search tool</a> for Claude.</p>
 
 <p>A few details made this work in practice:</p>
 
@@ -566,15 +572,11 @@
 
 <p>Second, every listing spends a couple of thousand tokens of conversation. Our own estimate is that the pair comes out ahead as long as the agent lists the app’s tools only a few times per run. That’s an estimate, though, not a measurement.</p>
 
-<p>And to be honest about the numbers: the evidence we have after the change is stability, not savings. One traced run made 74 requests on a single tool-list hash across two app reloads. That run happened to call no app tools at all (other runs did), so it proves the list stays put, not that the tools get used. Those runs were also all made before the final version of the change landed. We don’t have a clean before-and-after cost number, so I’m not going to make one up.</p>
-
 <p>This also only covers the previewed app’s tools. Our built-in tools are still ordinary entries in the list, because they’re there from the very first request anyway.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 
-<p>The part that still gets me is how confidently we wrote down “inherent.” One trace later, it wasn’t. If you’ve got something in your own records that says a cost is just the price of doing business, it might be worth putting a trace on it.</p>
-
-<p>And if your agent has tools that can show up mid-conversation, keep them out of your tool list. Give the model a fixed way to ask for them instead, and put a hash on that list so you find out the moment it changes.</p>
+<p>If your agent has tools that can show up mid-conversation, keep them out of your tool list. Give the model a fixed way to ask for them instead, and put a hash on that list so you find out the moment it changes.</p>
 
 <p>Catch you in the next one <img class="emoji" title=":wave:" alt=":wave:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f44b.png" height="20" width="20"></p>
 
@@ -594,7 +596,7 @@
         
 
 
-  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-07T00:00:00+00:00">December 7, 2026</time></p>
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-12-29T00:00:00+00:00">December 29, 2026</time></p>
 
 
       </footer>
@@ -605,10 +607,10 @@
 
   <nav class="pagination" aria-label="Post pagination">
     
-      <a href="/previews/pr-53/ai/2026/12/05/three-primitives.html" class="pagination--pager" title="Three Primitives for Building Agents in .NET">Previous</a>
+      <a href="/previews/pr-53/uno-general/2026/12/16/daily-reflection-sobriety.html" class="pagination--pager" title="One Day at a Time - Rebuilding Daily Reflection">Previous</a>
     
     
-      <a href="/previews/pr-53/uno-general/2026/12/16/daily-reflection-sobriety.html" class="pagination--pager" title="One Day at a Time - Rebuilding Daily Reflection">Next</a>
+      <a href="#" class="pagination--pager disabled">Next</a>
     
   </nav>
 
